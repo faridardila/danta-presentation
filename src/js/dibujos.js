@@ -1,11 +1,11 @@
 /* ==========================================================================
    DIBUJOS GRANDES QUE USAN VARIAS DIAPOSITIVAS
    Se insertan dentro de un <svg>. Por ejemplo:
-     `<svg viewBox="0 0 460 500">${Danta.dibujos.cuna}</svg>`
+     `<svg viewBox="0 0 460 500">${dibujos.cuna}</svg>`
    Cambiando el viewBox se puede mostrar solo una parte.
    ========================================================================== */
 
-Danta.dibujos = {
+export const dibujos = {
 
   /* Cuna con el bebé y el sensor. Ocupa 460 x 500 */
   cuna: `

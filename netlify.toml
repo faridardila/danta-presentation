@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Los modelos quedan guardados un día en el navegador, para que no se descarguen en cada visita
+[[headers]]
+  for = "/modelos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

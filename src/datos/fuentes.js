@@ -13,7 +13,7 @@
      enlace    dirección del documento
    ========================================================================== */
 
-Danta.fuentes = {
+export const fuentes = {
   'enfermeras': {
     nombre: 'Enfermeras por recién nacido',
     titulo: 'Panorama general de la relación enfermera-paciente en algunas unidades de cuidado intensivo en Bogotá',

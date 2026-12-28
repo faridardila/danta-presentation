@@ -5,9 +5,10 @@
    cada una vive en su carpeta dentro de diapositivas/.
    ========================================================================== */
 
-const Danta = {
-  diapositivas: [],   // se llena con Danta.diapositiva({...})
-  fuentes: {},        // se llena en datos/fuentes.js
+import { fuentes } from '../datos/fuentes.js';
+
+export const Danta = {
+  diapositivas: [],   // las recibe de src/principal.js
   actual: -1,
 
   /* ---------- Ayudas que pueden usar todas las diapositivas ---------- */
@@ -26,10 +27,8 @@ const Danta = {
   /** true si la persona pidió menos movimiento en su equipo */
   sinMovimiento: matchMedia('(prefers-reduced-motion: reduce)').matches,
 
-  /* ---------- Registro de diapositivas ----------
-     El orden de la presentación es el orden de los <script> en index.html.
-
-     Danta.diapositiva({
+  /* ---------- Qué puede tener una diapositiva ----------
+     export default {
        id:       'mercado',            // único, sin espacios ni tildes
        nombre:   'Mercado',            // lo que se lee en el menú
        fondo:    'claro',              // 'sala', 'noche', 'claro' o 'azul'
@@ -39,10 +38,7 @@ const Danta = {
        iniciar(seccion) {},            // opcional: una vez, al cargar
        alEntrar(seccion) {},           // opcional: cada vez que se muestra
        alSalir(seccion) {}             // opcional: cada vez que se oculta
-     });                                                                        */
-  diapositiva(opciones) {
-    this.diapositivas.push({ fondo: 'claro', ajustar: true, ...opciones });
-  },
+     };                                                                         */
 
   /* ---------- Cambiar de diapositiva ---------- */
   ir(numero) {
@@ -98,15 +94,16 @@ const Danta = {
 
   /* ---------- Ventana con la cita ---------- */
   mostrarFuente(clave) {
-    const fuente = this.fuentes[clave];
+    const fuente = fuentes[clave];
     this.porId('cita-titulo').textContent = fuente.titulo;
     this.porId('cita-texto').textContent = fuente.cita;
     this.porId('cita-enlace').href = fuente.enlace;
     this.porId('ventana-fuente').showModal();
   },
 
-  /* ---------- Arranque: lo llama index.html al final ---------- */
-  iniciar() {
+  /* ---------- Arranque: lo llama src/principal.js ---------- */
+  iniciar(diapositivas) {
+    this.diapositivas = diapositivas.map(d => ({ fondo: 'claro', ajustar: true, ...d }));
     const marco = this.porId('diapositivas');
 
     for (const d of this.diapositivas) {

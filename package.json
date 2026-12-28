@@ -1,0 +1,19 @@
+{
+  "name": "danta-presentation",
+  "version": "1.0.0",
+  "description": "Presentación web de Danta, monitoreo neonatal sin contacto",
+  "author": "Deivid Farid Ardila Herrera",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}

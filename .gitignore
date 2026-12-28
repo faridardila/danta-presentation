@@ -5,3 +5,5 @@ desktop.ini
 node_modules/
 *.blend
 *.blend1
+
+dist/
