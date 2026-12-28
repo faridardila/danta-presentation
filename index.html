@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" style="--noche-activa: 1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Danta | Monitoreo neonatal sin contacto</title>
   <meta name="description" content="Danta es una cuna inteligente, en desarrollo, que busca medir la respiración y el ritmo cardíaco del recién nacido sin tocarlo.">
 </head>
-<body class="fondo-sala">
+<body class="en-inicio fondo-noche">
 
-  <!-- Sala neonatal de fondo. Se oscurece al salir de la portada -->
+  <!-- Sala neonatal de fondo. Se ilumina en las diapositivas con fondo 'sala' -->
   <div class="sala" aria-hidden="true">
     <svg class="dibujo" viewBox="0 0 1600 760" preserveAspectRatio="xMinYMax slice">
       <!-- Pared -->
@@ -25,7 +25,7 @@
       <g class="decorado" transform="translate(-42 6)"><g stroke="#7fc0d5" stroke-width="7" stroke-linecap="round" fill="none"><path d="M166 236V640M138 246Q138 236 148 236H184Q194 236 194 246M132 652L166 632L200 652"/></g><rect x="176" y="256" width="36" height="58" rx="8" fill="#cfeaf3" opacity=".85"/><path d="M176 284h36v22q0 8-8 8h-20q-8 0-8-8z" fill="#8fd3ea"/><path d="M194 314Q196 380 172 420" stroke="#bfe5f0" stroke-width="3" fill="none"/></g>
     </svg>
     <div class="sombra"></div>
-    <svg class="reloj" viewBox="0 0 120 120"><circle class="marco" cx="60" cy="60" r="56"/><circle class="cara" cx="60" cy="60" r="49"/><path d="M60 16v9M60 95v9M16 60h9M95 60h9" stroke="#0a4d64" stroke-width="5" stroke-linecap="round"/><path d="M82 21.900l-2.500 4.300M98.100 38l-4.300 2.500M98.100 82l-4.300-2.500M82 98.100l-2.500-4.300M38 98.100l2.500-4.300M21.900 82l4.300-2.500M21.900 38l4.300 2.500M38 21.900l2.500 4.300" stroke="#0a4d64" stroke-width="2.500" stroke-linecap="round"/><g class="aguja horas"><path d="M60 64V37" stroke="#0a4d64" stroke-width="8" stroke-linecap="round"/></g><g class="aguja minutos"><path d="M60 68V23" stroke="#0d6a89" stroke-width="4" stroke-linecap="round"/></g><circle cx="60" cy="60" r="5.500" fill="var(--acento)"/></svg>
+    <svg class="reloj" viewBox="0 0 120 120"><circle class="marco" cx="60" cy="60" r="56"/><circle class="cara" cx="60" cy="60" r="49"/><path d="M60 16v9M60 95v9M16 60h9M95 60h9" stroke="#0a4d64" stroke-width="5" stroke-linecap="round"/><path d="M82 21.900l-2.500 4.300M98.100 38l-4.300 2.500M98.100 82l-4.300-2.500M82 98.100l-2.500-4.300M38 98.100l2.500-4.300M21.900 82l4.300-2.500M21.900 38l4.300 2.500M38 21.900l2.500 4.300" stroke="#0a4d64" stroke-width="2.500" stroke-linecap="round"/><g class="aguja horas"><path d="M60 64V37" stroke="#0a4d64" stroke-width="8" stroke-linecap="round"/></g><g class="aguja minutos"><path d="M60 68V23" stroke="#0d6a89" stroke-width="4" stroke-linecap="round"/></g><g class="aguja segundos"><path d="M60 70V19" stroke="var(--acento)" stroke-width="1.6" stroke-linecap="round"/></g><circle cx="60" cy="60" r="5.500" fill="var(--acento)"/></svg>
   </div>
   <div class="hoja"></div>
   <div class="hoja azul"></div>

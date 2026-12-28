@@ -1,12 +1,12 @@
 /* ==========================================================================
-   DIAPOSITIVA 1: INICIO
-   La cuna mide al bebé; un zoom muestra las señales y llegan al computador.
+   DANTA (guion: escena 1, "Somos DANTA...")
+   Se encienden las luces de la sala. La cuna mide al bebé; un zoom muestra las señales y llegan al computador.
    Las señales son un dibujo, no datos reales.
    ========================================================================== */
 import { Danta } from '../../js/nucleo.js';
 import { dibujos } from '../../js/dibujos.js';
 import { respiracion, corazon, trazo } from '../../js/senales.js';
-import './inicio.css';
+import './danta.css';
 
 const { porId, todos, sinMovimiento } = Danta;
 
@@ -99,13 +99,13 @@ function animar(ms) {
 }
 
 export default {
-  id: 'inicio',
-  nombre: 'Inicio',
+  id: 'danta',
+  nombre: 'Danta',
   fondo: 'sala',
   ajustar: false,
 
   html: `
-    <h1>Una cuna que vigila al recién nacido sin tocarlo</h1>
+    <h2>Una cuna que vigila al recién nacido sin tocarlo</h2>
 
     <svg id="escena" role="img" aria-label="Un bebé duerme en una cuna. El sensor de arriba capta su respiración y su ritmo cardíaco, y las señales llegan a una plataforma en el computador">
 

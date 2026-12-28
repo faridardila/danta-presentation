@@ -9,8 +9,9 @@ import './css/estructura.css';
 import './js/iconos.js';
 import { Danta } from './js/nucleo.js';
 
-import inicio from './diapositivas/01-inicio/inicio.js';
-import problema from './diapositivas/02-problema/problema.js';
+import portada from './diapositivas/00-portada/portada.js';
+import problema from './diapositivas/01-problema/problema.js';
+import danta from './diapositivas/02-danta/danta.js';
 import equipo from './diapositivas/03-equipo/equipo.js';
 import comoFunciona from './diapositivas/04-como-funciona/como-funciona.js';
 import mercado from './diapositivas/05-mercado/mercado.js';
@@ -20,8 +21,9 @@ import fuentes from './diapositivas/99-fuentes/fuentes.js';
 // import guiaVisual from './diapositivas/_guia-visual/guia-visual.js';
 
 Danta.iniciar([
-  inicio,
+  portada,
   problema,
+  danta,
   equipo,
   comoFunciona,
   mercado,

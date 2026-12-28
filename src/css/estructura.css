@@ -4,7 +4,8 @@
    ========================================================================== */
 
 /* ---------- Fondo: la sala neonatal ----------
-   --noche-activa vale 0 en la portada y 1 después. La cambia js/nucleo.js */
+   --noche-activa vale 0 con las luces encendidas (fondo 'sala') y 1 en las demás.
+   La cambia js/nucleo.js */
 .sala { position: absolute; inset: 0; overflow: hidden; background: #12708f; }
 .sala > .dibujo { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sala > .sombra { position: absolute; inset: 0; background: var(--noche); opacity: calc(var(--noche-activa, 0) * .95); transition: opacity .8s ease; }
@@ -19,19 +20,21 @@
 .fondo-azul .hoja:not(.azul) { opacity: 1; transition: opacity 0s .9s; }
 .desde-azul.fondo-sala .hoja:not(.azul), .desde-azul.fondo-noche .hoja:not(.azul) { transition: none; }
 
-/* Reloj: marca las 3:17 y las agujas dan la vuelta al oscurecer */
-.reloj { position: absolute; right: max(5vw, 16px); top: calc(56px + 4vh); width: clamp(84px, 9.5vw, 128px); aspect-ratio: 1; }
+/* Reloj: marca las 3:17. Las agujas dan la vuelta al pasar de noche a día */
+.reloj { position: absolute; right: max(5vw, 16px); top: calc(56px + 4vh); width: clamp(84px, 9.5vw, 128px); aspect-ratio: 1; transition: right 1.2s cubic-bezier(.5, 0, .2, 1), top 1.2s cubic-bezier(.5, 0, .2, 1), transform 1.2s cubic-bezier(.5, 0, .2, 1); }
 .reloj .marco { fill: #a9d3e1; transition: fill .8s; }
 .reloj .cara { fill: #fff; transition: fill .8s; }
 .fondo-noche .reloj .marco { fill: #2b6177; }
 .fondo-noche .reloj .cara { fill: #cfe6ee; }
 .reloj .aguja { transform-origin: 60px 60px; transition: transform 1.3s cubic-bezier(.4, 0, .2, 1); }
-.reloj .horas { transform: rotate(calc(98.5deg + var(--noche-activa, 0) * 360deg)); }
-.reloj .minutos { transform: rotate(calc(102deg + var(--noche-activa, 0) * 1440deg)); }
+.reloj .horas { transform: rotate(calc(98.5deg + var(--vueltas, 0) * 360deg)); }
+.reloj .minutos { transform: rotate(calc(102deg + var(--vueltas, 0) * 1440deg)); }
+.reloj .segundos { animation: segundero 60s steps(60) infinite; }
+@keyframes segundero { from { transform: rotate(0); } to { transform: rotate(360deg); } }
 
 /* La cortina y el suero estorban al título en ventanas angostas */
 @media (max-width: 1180px) { .sala .decorado { display: none; } }
-@media (max-width: 640px) { .reloj { right: 16px; top: 70px; width: 66px; opacity: var(--noche-activa, 0); transition: opacity .6s; } }
+@media (max-width: 640px) { .reloj { right: 16px; top: 70px; width: 66px; opacity: var(--noche-activa, 1); transition: opacity .6s, right 1.2s, top 1.2s, transform 1.2s; } }
 
 /* ---------- Encabezado ---------- */
 header, main, footer { position: relative; z-index: 1; }

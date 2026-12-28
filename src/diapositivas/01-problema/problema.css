@@ -3,15 +3,12 @@
 #problema h2 { max-width: 16.5em; }
 
 /* ---------- Sala con las cunas ---------- */
-.cunas-zona { position: relative; max-width: min(100%, 104vh); margin: clamp(8px, 2vh, 24px) auto 0; padding-top: 10.5%; }
-.cunas { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cunas-zona { position: relative; max-width: min(100%, 100vh); margin: clamp(8px, 2vh, 24px) auto 0; }
+.cunas { display: grid; grid-template-columns: repeat(var(--cunas), 1fr); padding-top: 12%; }
 .cunas button { position: relative; display: flex; align-items: flex-end; padding: 0 6%; border-radius: 12px; color: #d5e8ef; transition: color .3s; }
 .cunas .cama { display: block; width: 100%; aspect-ratio: 100 / 120; }
 .cunas .atendida { color: #8fd3ea; }
 .cunas .con-alarma { color: var(--acento); }
-
-/* La séptima cuna solo se ve llena hasta el 80 %: es el ",8" de 6,8 */
-.cunas .parcial .cama { -webkit-mask: linear-gradient(90deg, #000 80%, #0004 80%); mask: linear-gradient(90deg, #000 80%, #0004 80%); }
 
 /* ---------- Bebé: duerme o llora ---------- */
 .cunas .cara { fill: none; stroke: var(--noche); stroke-width: 1.8; stroke-linecap: round; }
@@ -29,22 +26,19 @@
 @keyframes eco { 50% { opacity: .15; } }
 
 /* ---------- Enfermera ---------- */
-#enfermera-zona { position: absolute; left: 0; bottom: 7%; display: grid; justify-items: center; width: calc(100% / 7); pointer-events: none; transition: transform .55s cubic-bezier(.3, .8, .3, 1); }
+#enfermera-zona { position: absolute; left: 0; top: 0; display: grid; justify-items: center; width: calc(100% / var(--cunas)); pointer-events: none; transition: transform .55s cubic-bezier(.3, .8, .3, 1); }
 #enfermera-zona svg { width: 80%; aspect-ratio: 80 / 165; }
 #enfermera-zona.camina svg { animation: paso .3s ease-in-out 2 alternate; }
 @keyframes paso { to { transform: translateY(-4%); } }
 
-/* ---------- Regla que cuenta hasta 6,8 ---------- */
-.regla { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); max-width: min(100%, 104vh); margin: 6px auto 0; padding-top: 16px; font: 700 22px/1.1 var(--letra-titulo); color: #9fc6d3; text-align: center; }
-.regla::before { content: ""; position: absolute; left: 0; top: 2px; width: 96.6%; height: 12px; border: solid #fff; border-width: 0 4px 4px; }
-.regla span { padding-top: 6px; transition: color .3s; }
-.regla .atendida { color: #8fd3ea; }
-.regla .total { padding-top: 4px; color: #fff; font-size: clamp(30px, 4vw, 50px); line-height: .95; }
-.regla small { display: block; font: 400 16px/1.2 var(--letra-texto); }
+/* ---------- Comparación: lo recomendado y lo real, con la misma escala que las cunas ---------- */
+.medida { position: relative; margin-top: 10px; padding: 14px 0 0 2px; font-size: 18px; line-height: 1.15; }
+.medida::before { content: ""; position: absolute; left: 0; right: 4px; top: 0; height: 10px; border: solid currentColor; border-width: 0 4px 4px; }
+.medida b { margin-right: 4px; font: 700 clamp(28px, 3.4vw, 44px)/1 var(--letra-titulo); }
+.medida.recomendado { color: #8fd3ea; white-space: nowrap; }
 
 @media (max-width: 640px) {
   #problema .contenido { padding-top: 70px; }
   .cunas button { min-height: 62px; }
-  .regla { font-size: 17px; }
-  .regla small { font-size: 13px; }
+  .medida { font-size: 15px; }
 }

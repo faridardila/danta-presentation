@@ -1,0 +1,7 @@
+#inicio .contenido { display: grid; align-items: end; justify-items: center; height: 100%; padding-bottom: 7vh; }
+#inicio h1 { color: #fff; font-size: clamp(38px, 5.5vw, 84px); font-variant-numeric: tabular-nums; }
+
+/* Reloj en grande, al centro */
+.en-inicio .reloj { right: 50%; top: 43%; transform: translate(50%, -50%) scale(var(--grande, 2.7)); }
+@media (max-width: 640px) { .en-inicio .reloj { --grande: 3.6; } }
+@media (max-height: 640px) { .en-inicio .reloj { --grande: 2.2; } }

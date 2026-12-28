@@ -1,10 +1,10 @@
-#inicio { color: #fff; }
+#danta { color: #fff; }
 
 /* Esta diapositiva llena la pantalla sola: título arriba y dibujo en el resto */
-#inicio .contenido {
+#danta .contenido {
   display: flex; flex-direction: column; gap: 8px;
   height: 100%; max-width: max(1240px, 91.2vw);
   padding-block: clamp(14px, 3.5vh, 36px) 10px;
 }
-#inicio h1 { max-width: 13em; font-size: clamp(28px, 3.6vw, 76px); }
+#danta h2 { max-width: 13em; font-size: clamp(28px, 3.6vw, 76px); }
 #escena { display: block; flex: 1; width: 100%; min-height: 0; overflow: visible; }

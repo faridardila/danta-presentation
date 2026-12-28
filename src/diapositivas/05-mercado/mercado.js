@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIAPOSITIVA 3: MERCADO
+   MERCADO (guion: escena 4)
    Barras con las camas, cunas e incubadoras neonatales de Bogotá.
    ========================================================================== */
 import { Danta } from '../../js/nucleo.js';

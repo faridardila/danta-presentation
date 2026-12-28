@@ -10,6 +10,7 @@ import { fuentes } from '../datos/fuentes.js';
 export const Danta = {
   diapositivas: [],   // las recibe de src/principal.js
   actual: -1,
+  vueltas: 0,         // cada cambio entre día y noche, las agujas del reloj dan una vuelta
 
   /* ---------- Ayudas que pueden usar todas las diapositivas ---------- */
 
@@ -53,8 +54,11 @@ export const Danta = {
       d.seccion.classList.toggle('activa', d === nueva);
       d.seccion.inert = d !== nueva;
     });
-    document.body.className = `fondo-${nueva.fondo} desde-${anterior?.fondo}`;
-    document.documentElement.style.setProperty('--noche-activa', nueva.fondo === 'sala' ? 0 : 1);
+    document.body.className = `en-${nueva.id} fondo-${nueva.fondo} desde-${anterior?.fondo}`;
+    const estilo = document.documentElement.style;
+    estilo.setProperty('--noche-activa', nueva.fondo === 'sala' ? 0 : 1);
+    if (anterior && (nueva.fondo === 'sala') !== (anterior.fondo === 'sala')) this.vueltas++;
+    estilo.setProperty('--vueltas', this.vueltas);
 
     this.porId('seccion-actual').textContent = nueva.nombre;
     this.todos('#menu button').forEach((b, n) => n === destino ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));

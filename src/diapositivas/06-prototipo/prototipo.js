@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIAPOSITIVA 6: PROTOTIPO
+   PROTOTIPO (guion: escena 5)
    Una pantalla grande muestra lo que existe hoy de cada parte. Avanza sola una
    vez y se queda en la plataforma; también se puede tocar cada parte.
 
@@ -21,7 +21,7 @@ const ETAPAS = ['En diseño', 'Prototipo en desarrollo', 'Probada con usuarios']
 const PARTES = [
   {
     id: 'sensor', nombre: 'Sensor', etapa: 2,
-    texto: 'Usa radiofrecuencia para medir la respiración sin tocar.',
+    texto: 'Usa radiofrecuencia para medir la respiración y el ritmo cardíaco sin tocar.',
     archivo: 'img/prototipo/sensor.mp4', rotulo: 'Ilustración', rotuloReal: 'Prototipo en desarrollo'
   },
   {

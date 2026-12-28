@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIAPOSITIVA 3: EQUIPO
+   EQUIPO (guion: escena 2)
    Cada integrante con su foto y la parte de Danta que construye. Al entrar se
    resaltan uno por uno, para acompañar a quien los presenta, y al final quedan
    los cuatro. También se puede tocar a una persona para resaltarla.

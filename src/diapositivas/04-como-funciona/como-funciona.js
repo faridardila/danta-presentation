@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIAPOSITIVA 4: CÓMO FUNCIONA
+   CÓMO FUNCIONA (guion: escena 3, Producto)
    Espacio reservado para el modelo 3D de la cuna.
 
    Para montarlo con Three.js:
@@ -18,7 +18,7 @@ export default {
   ajustar: false,      // el modelo llena la pantalla solo
 
   html: `
-    <h2>Cómo funciona</h2>
+    <h2>Una cuna inteligente conectada a una plataforma</h2>
     <div id="modelo-3d"><span class="rotulo">Espacio para el modelo 3D</span></div>
   `,
 
