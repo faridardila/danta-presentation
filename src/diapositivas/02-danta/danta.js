@@ -106,7 +106,7 @@ export default {
 
   html: `
     <div class="presentacion">
-      <h2><svg class="logo" aria-hidden="true"><use href="#danta-logo"/></svg>Somos Danta</h2>
+      <h2>Somos <svg class="logo" aria-hidden="true"><use href="#danta-logo"/></svg> <svg class="nombre" role="img" aria-label="danta"><use href="#danta-palabra"/></svg></h2>
       <p>Una cuna que vigila al recién nacido sin tocarlo</p>
     </div>
 
