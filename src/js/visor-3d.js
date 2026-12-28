@@ -15,7 +15,7 @@
 
    Otras opciones:
      lado         desde qué lado se empieza a ver el objeto que gira
-     giro         grados que se gira el objeto sobre su eje vertical
+     giro         grados que se inclina el objeto hacia adelante o hacia atrás
      recorridos   caminos de puntos que avanzan: [{ desde, hacia, alto }]. Solo se
                   ven en la primera vista, para no tapar las demás
      alTocar      función que se llama cuando la persona mueve la cámara
@@ -54,7 +54,7 @@ export async function crearVisor(contenedor, ruta, { vistas = null, lado = [.7, 
   escena.add(luz, modelo);
 
   /* ---------- Cámara ---------- */
-  modelo.rotation.y = giro * Math.PI / 180;
+  modelo.rotation.x = giro * Math.PI / 180;
   modelo.updateMatrixWorld(true);
   const caja = new THREE.Box3().setFromObject(modelo, true);
   const radio = caja.getSize(new THREE.Vector3()).length() / 2;
@@ -82,7 +82,7 @@ export async function crearVisor(contenedor, ruta, { vistas = null, lado = [.7, 
       // En pantallas angostas abre la cámara para que quepa lo mismo a lo ancho
       camara.fov = Math.min(78, Math.atan(mitad * Math.max(1, 1.45 / camara.aspect)) * 360 / Math.PI);
     } else {
-      camara.position.setLength(radio * .84 / Math.sin(Math.atan(mitad * Math.min(1, camara.aspect))));
+      camara.position.setLength(radio * .96 / Math.sin(Math.atan(mitad * Math.min(1, camara.aspect))));
     }
     camara.updateProjectionMatrix();
     controles.update();

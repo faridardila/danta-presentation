@@ -19,7 +19,7 @@ const { porId, todos, sinMovimiento } = Danta;
 /* ---------- Lo que se puede cambiar ---------- */
 const SEGUNDOS_POR_PARTE = 5;
 const SEGUNDOS_POR_CAPTURA = 2.5;
-const GIRO_DEL_MODELO = -90;   // grados sobre su eje vertical. Con 90 empieza mostrando la cámara
+const GIRO_DEL_MODELO = -90;   // en grados: los enganches quedan hacia abajo, como puestos en la cuna
 
 // avance: cuántas de las 3 barras se llenan. estado: el texto que las acompaña
 
@@ -130,7 +130,7 @@ async function agregarSensor({ id, video: rutaVideo, modelo: rutaModelo }) {
     try {
       // Three.js se descarga solo si hay un modelo que mostrar
       const { crearVisor } = await import('../../js/visor-3d.js');
-      visor = await crearVisor(lienzo, rutaModelo, { lado: [-.75, .4, -1], giro: GIRO_DEL_MODELO });
+      visor = await crearVisor(lienzo, rutaModelo, { lado: [.75, .12, -1], giro: GIRO_DEL_MODELO });
       if (sinMovimiento) visor.quieto();
       actualizar();
     } catch (error) {
