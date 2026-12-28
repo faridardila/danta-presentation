@@ -1,0 +1,11 @@
+CAPTURAS DE LA PLATAFORMA: ANTES Y DESPUÉS
+
+  antes.png      Diapositiva "Tracción"
+  despues.png    Diapositiva "Tracción"
+
+Las actuales miden unos 500 píxeles de ancho y se ven borrosas en un proyector.
+Para reemplazarlas:
+  - Mismo nombre y proporción 16:10, por ejemplo 1600 x 1000 píxeles
+  - Solo las señales y las alertas, sin el encabezado: así no aparecen el nombre
+    del paciente, el del hospital ni la marca anterior
+  - Siempre con datos simulados

@@ -19,6 +19,7 @@ import comunidad from './diapositivas/06-comunidad/comunidad.js';
 import territorios from './diapositivas/07-territorios/territorios.js';
 import prototipo from './diapositivas/08-prototipo/prototipo.js';
 import porQueIa from './diapositivas/09-por-que-ia/por-que-ia.js';
+import traccion from './diapositivas/11-traccion/traccion.js';
 import fuentes from './diapositivas/99-fuentes/fuentes.js';
 // Guía de colores y letras, solo para el equipo
 // import guiaVisual from './diapositivas/_guia-visual/guia-visual.js';
@@ -34,6 +35,7 @@ Danta.iniciar([
   territorios,
   prototipo,
   porQueIa,
+  traccion,
   fuentes,
   // guiaVisual
 ]);
