@@ -16,7 +16,6 @@ function mostrar(clave) {
     <h3>${f.titulo}</h3>
     <p class="cita">${f.cita}</p>
     <p>${f.dato}</p>
-    <p><b>Dónde:</b> ${f.donde}</p>
     <a class="boton" href="${f.enlace}" target="_blank" rel="noopener">Abrir el documento <svg class="flecha" role="img" aria-label="(se abre en otra pestaña)"><use href="#flecha-afuera"/></svg></a>`;
 
   porId('elegir-fuente').value = clave;

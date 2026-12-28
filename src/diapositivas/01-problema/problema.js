@@ -70,7 +70,7 @@ export default {
   fuente: 'enfermeras',
 
   html: `
-    <h2>Cada enfermera cuidaba a seis recién nacidos. Lo recomendado son dos</h2>
+    <h2>Cada enfermera cuidaba a seis recién nacidos. <br class="solo-ancho">Lo recomendado son dos</h2>
 
     <div class="cunas-zona" style="--cunas: ${CUNAS}">
       <div id="enfermera-zona" aria-hidden="true"><svg><use href="#enfermera"/></svg></div>

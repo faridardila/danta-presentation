@@ -1,9 +1,8 @@
 #problema { color: #fff; --texto: #fff; --fondo: var(--noche); }
-#problema .contenido { padding-bottom: 56px; }
-#problema h2 { max-width: 16.5em; }
+#problema h2 { max-width: 24em; font-size: clamp(24px, 2.7vw, 34px); }
 
 /* ---------- Sala con las cunas ---------- */
-.cunas-zona { position: relative; max-width: min(100%, 100vh); margin: clamp(8px, 2vh, 24px) auto 0; }
+.cunas-zona { position: relative; max-width: min(100%, 134vh); margin-top: clamp(8px, 2vh, 20px); }
 .cunas { display: grid; grid-template-columns: repeat(var(--cunas), 1fr); padding-top: 12%; }
 .cunas button { position: relative; display: flex; align-items: flex-end; padding: 0 6%; border-radius: 12px; color: #d5e8ef; transition: color .3s; }
 .cunas .cama { display: block; width: 100%; aspect-ratio: 100 / 120; }
@@ -37,7 +36,11 @@
 .medida b { margin-right: 4px; font: 700 clamp(28px, 3.4vw, 44px)/1 var(--letra-titulo); }
 .medida.recomendado { color: #8fd3ea; white-space: nowrap; }
 
+/* "Fuente" va en la misma línea que el promedio */
+#problema .ver-fuente { position: relative; margin-top: -36px; }
+
 @media (max-width: 640px) {
+  #problema .ver-fuente { margin-top: 8px; }
   #problema .contenido { padding-top: 70px; }
   .cunas button { min-height: 62px; }
   .medida { font-size: 15px; }

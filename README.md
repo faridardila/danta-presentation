@@ -54,7 +54,7 @@ public/                  Videos, modelos y fotos (ver la tabla de abajo)
 | `public/modelos/sala.glb` | Cómo funciona | Listo |
 | `public/modelos/sensor.glb` | Prototipo, Sensor | Listo |
 | `public/video/sensor.mp4`: el sensor real funcionando | Prototipo, Sensor | Falta |
-| `public/img/prototipo/plataforma-1.png`, `-2` y `-3` | Prototipo, Plataforma | Listas, en baja resolución. Reemplazar por las originales |
+| `public/img/prototipo/plataforma-1.png`, `-2` y `-3` | Prototipo, Plataforma | Listas, redibujadas de las capturas. Mejor reemplazarlas por las originales |
 | `public/img/plataforma/antes.png` y `despues.png` | Tracción | Listas, en baja resolución. Reemplazar por las originales |
 | `public/img/equipo/diego.jpg` | Equipo | Falta |
 

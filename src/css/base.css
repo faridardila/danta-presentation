@@ -96,3 +96,6 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Salto de línea que solo se usa en pantallas anchas: <br class="solo-ancho"> */
+@media (max-width: 640px) { .solo-ancho { display: none; } }

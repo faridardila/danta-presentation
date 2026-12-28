@@ -20,7 +20,7 @@
 
 @media (max-width: 900px) { .gana h3 { font-size: 19px; } .gana p { font-size: 16px; } }
 @media (max-width: 640px) {
-  .solo-ancho { display: none; }
+
   .con-homi { grid-template-columns: 1fr; gap: 14px; }
   .ganan { grid-template-columns: 1fr; gap: 8px; text-align: left; }
   .gana { display: grid; grid-template-columns: 84px 1fr; grid-template-rows: 1fr 1fr; column-gap: 14px; }
