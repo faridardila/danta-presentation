@@ -2,7 +2,7 @@
 
 /* Esta diapositiva llena la pantalla sola: título arriba y dibujo en el resto */
 #danta .contenido {
-  display: flex; flex-direction: column; gap: clamp(28px, 7vh, 84px);
+  display: flex; flex-direction: column; gap: clamp(44px, 11vh, 130px);
   height: 100%; max-width: max(1240px, 91.2vw);
   padding-block: clamp(14px, 3.5vh, 36px) 10px;
 }
