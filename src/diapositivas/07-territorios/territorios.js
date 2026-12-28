@@ -60,7 +60,7 @@ export default {
   alEntrar() {
     if (sinMovimiento) return encender(SIN_UCI_NEONATAL.length);
     encender(0);
-    SIN_UCI_NEONATAL.forEach((_, n) => turnos.push(setTimeout(encender, 1500 + n * 350, n + 1)));
+    SIN_UCI_NEONATAL.forEach((_, n) => turnos.push(setTimeout(encender, 500 + n * 150, n + 1)));
   },
   alSalir: cancelar
 };

@@ -14,12 +14,12 @@ const { porId, todos, sinMovimiento } = Danta;
 
 /* ---------- Lo que se puede cambiar ---------- */
 const MODELO = 'modelos/sala.glb';
-const SEGUNDOS_DE_VIAJE = 2.2;       // lo que tarda la cámara de una vista a otra
+const SEGUNDOS_DE_VIAJE = 1.6;       // lo que tarda la cámara de una vista a otra
 
 // segundos: cuánto se queda en cada vista. La última se queda hasta avanzar
 const VISTAS = [
-  { id: 'sala', nombre: 'Sala', segundos: 4, desde: [0, 2.15, 4.1], hacia: [0, .95, -.6] },
-  { id: 'sensor', nombre: 'Sensor', segundos: 6, desde: [-.6, 1.5, .9], hacia: [-1.45, 1.05, .85] },
+  { id: 'sala', nombre: 'Sala', segundos: 2.5, desde: [0, 2.15, 4.1], hacia: [0, .95, -.6] },
+  { id: 'sensor', nombre: 'Sensor', segundos: 4, desde: [-.6, 1.5, .9], hacia: [-1.45, 1.05, .85] },
   { id: 'plataforma', nombre: 'Plataforma', desde: [.3, 1.42, -.2], hacia: [0, 1.13, -1.3] }
 ];
 

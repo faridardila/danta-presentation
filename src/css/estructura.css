@@ -53,15 +53,15 @@ main { flex: 1; min-height: 0; }
   position: absolute; inset: 0;
   display: flex; flex-direction: column;
   overflow: hidden; scrollbar-width: none;
-  visibility: hidden; transition: visibility 0s .4s;
+  visibility: hidden; transition: visibility 0s .3s;
 }
 .diapositiva.activa { visibility: visible; transition-delay: 0s; }
 .contenido { width: 100%; max-width: 1240px; margin: auto; padding: clamp(24px, 4vh, 52px) max(5vw, 16px); }
 
 /* Desvanecido: se apaga lo anterior y aparece lo nuevo, primero el título */
-.contenido > *, .ver-fuente { opacity: 0; transition: opacity .4s ease; }
-.activa .contenido > *, .activa .ver-fuente { opacity: 1; transition: opacity .8s ease .45s; }
-.activa .contenido > * + *, .activa .ver-fuente { transition-delay: .75s; }
+.contenido > *, .ver-fuente { opacity: 0; transition: opacity .3s ease; }
+.activa .contenido > *, .activa .ver-fuente { opacity: 1; transition: opacity .5s ease .3s; }
+.activa .contenido > * + *, .activa .ver-fuente { transition-delay: .45s; }
 
 /* Botón "Fuente" en la esquina. Se crea solo si la diapositiva tiene `fuente` */
 .ver-fuente { position: absolute; right: 24px; bottom: 6px; padding: 0 6px; }

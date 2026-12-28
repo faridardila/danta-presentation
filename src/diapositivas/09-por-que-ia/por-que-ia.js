@@ -18,9 +18,9 @@ const ALARMAS_AL_DIA = 136;          // fuente: 'alarmas' (mediana por bebé en 
 const MINUTOS_ENTRE_ALARMAS = Math.round(24 * 60 / ALARMAS_AL_DIA);
 
 // Cuándo empieza y cuánto dura cada parte de la animación, en segundos
-const RELOJ = { empieza: 1, dura: 4 };
-const UMBRAL = { empieza: 5.5, dura: 4.5 };
-const DANTA = { empieza: 11, dura: 4.5 };
+const RELOJ = { empieza: .5, dura: 2.5 };
+const UMBRAL = { empieza: 3.5, dura: 2.5 };
+const DANTA = { empieza: 7, dura: 2.5 };
 const FINAL = DANTA.empieza + DANTA.dura;
 
 // Lo que pasa en la señal simulada. x va de 0 a 560

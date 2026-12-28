@@ -1,8 +1,7 @@
 /* ==========================================================================
    EQUIPO (guion: escena 2)
-   Cada integrante con su foto y la parte de Danta que construye. Al entrar se
-   resaltan uno por uno, para acompañar a quien los presenta, y al final quedan
-   los cuatro. También se puede tocar a una persona para resaltarla.
+   Cada integrante con su foto y la parte de Danta que construye. Se ven los
+   cuatro desde el principio. Al tocar a una persona, se resalta.
 
    Las fotos van en public/img/equipo/ (ver LEEME.txt de esa carpeta).
    ========================================================================== */
@@ -10,10 +9,7 @@ import { Danta } from '../../js/nucleo.js';
 import { dibujos } from '../../js/dibujos.js';
 import './equipo.css';
 
-const { porId, todos, sinMovimiento } = Danta;
-
-/* ---------- Lo que se puede cambiar ---------- */
-const SEGUNDOS_POR_PERSONA = 3;
+const { porId, todos } = Danta;
 
 // En el orden en que viaja la información. Danta es un accesorio: no se fabrica la cuna
 const EQUIPO = [
@@ -82,9 +78,6 @@ function resaltar(numero) {
   todos('.persona').forEach((p, n) => p.classList.toggle('turno', n === numero));
 }
 
-let turnos = [];
-const cancelar = () => { turnos.forEach(clearTimeout); turnos = []; };
-
 export default {
   id: 'equipo',
   nombre: 'Equipo',
@@ -103,16 +96,9 @@ export default {
     });
 
     todos('.persona').forEach((boton, n) => boton.onclick = () => {
-      cancelar();
       resaltar(boton.classList.contains('turno') ? null : n);
     });
   },
-  alEntrar() {
-    resaltar(null);
-    if (sinMovimiento) return;
-    const inicio = 1800, turno = SEGUNDOS_POR_PERSONA * 1000;
-    EQUIPO.forEach((_, n) => turnos.push(setTimeout(resaltar, inicio + n * turno, n)));
-    turnos.push(setTimeout(resaltar, inicio + EQUIPO.length * turno, null));
-  },
-  alSalir: cancelar
+  // Siempre empieza con los cuatro
+  alEntrar() { resaltar(null); }
 };
