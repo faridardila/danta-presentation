@@ -1,0 +1,56 @@
+.prototipo { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: center; gap: clamp(18px, 3vw, 40px); margin-top: clamp(16px, 3.5vh, 32px); }
+
+/* ---------- Pantalla grande ---------- */
+.pantalla { position: relative; width: 100%; aspect-ratio: 16 / 9; box-shadow: 0 0 0 1px var(--linea); overflow: hidden; border-radius: 14px; background: var(--noche); color: #fff; }
+.vista { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
+.vista.visible { opacity: 1; visibility: visible; transition-delay: 0s; }
+.vista .ilustracion, .vista .ilustracion > svg, .vista video, .vista img { display: block; width: 100%; height: 100%; }
+.vista video, .vista img { object-fit: cover; }
+.vista > .rotulo { position: absolute; right: 14px; top: 13px; border-style: solid; border-color: transparent; background: #06303fe0; font-size: 14px; }
+
+/* ---------- Esquema de la IA ---------- */
+.flujo { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr; align-items: center; gap: 7%; height: 100%; padding: 9% 5% 4%; font-size: 16px; line-height: 1.25; text-align: center; }
+.entradas, .salidas { display: grid; gap: 22px; }
+.nodo { position: relative; display: grid; place-items: center; gap: 6px; padding: 12px 8px; border-radius: 10px; background: #0a4d64; font-weight: 700; }
+.nodo svg { width: 78px; height: 34px; }
+.salidas .nodo { min-height: 72px; }
+.nodo.alerta { background: var(--acento); color: #06222c; }
+.modelo { display: grid; justify-items: center; gap: 10px; }
+.modelo svg { width: min(100%, 132px); }
+.modelo span { padding-top: 8px; border-top: 3px dotted #8fd3ea; font-size: 15px; color: #cfe6ee; }
+.entradas .nodo::after, .salidas .nodo::before {
+  content: ""; position: absolute; top: 50%; width: 22%; height: 5px;
+  background: radial-gradient(circle, #8fd3ea 2.5px, transparent 3px) 0 0 / 14px 5px;
+  animation: viajar 1.2s linear infinite;
+}
+.entradas .nodo::after { left: 100%; }
+.salidas .nodo::before { right: 100%; }
+
+/* ---------- Opciones de la derecha ---------- */
+.opciones { display: grid; gap: 10px; }
+.parte-prototipo { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: 6px 12px; padding: 14px 18px; border-radius: 12px; text-align: left; transition: background-color .4s; }
+.parte-prototipo b, .parte-prototipo .texto { grid-column: 1 / -1; }
+.parte-prototipo b { font: 700 21px/1.2 var(--letra-titulo); }
+.parte-prototipo .texto { font-size: 16px; line-height: 1.35; color: var(--texto-suave); }
+.parte-prototipo[aria-pressed="true"] { background: var(--resalte); }
+
+.avance { display: flex; gap: 4px; }
+.avance i { width: 26px; height: 8px; border-radius: 4px; background: var(--linea); }
+.avance i.lista { background: var(--serie-1); }
+.etapa { font-size: 15px; font-weight: 700; }
+
+@media (max-width: 860px) {
+  .parte-prototipo { padding: 10px 14px; }
+  .parte-prototipo .texto { display: none; }
+  .vista > .rotulo { right: 7px; top: 6px; padding: 1px 7px; font-size: 13px; }
+  .flujo { gap: 5%; padding: 11% 3% 3%; font-size: 13px; }
+  .entradas, .salidas { gap: 10px; }
+  .nodo { padding: 7px 4px; gap: 2px; }
+  .nodo svg { width: 48px; height: 22px; }
+  .salidas .nodo { min-height: 50px; }
+  .modelo svg { width: 70px; }
+  .modelo span { display: none; }
+}
+@media (max-width: 640px) {
+  .prototipo { grid-template-columns: 1fr; }
+}

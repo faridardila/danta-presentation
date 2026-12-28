@@ -39,6 +39,7 @@ src/
   css/estructura.css     Fondo, encabezado, pie y cambio entre diapositivas
   js/nucleo.js           Hace funcionar la presentación (casi nunca se toca)
   js/dibujos.js          Dibujo grande de la cuna, usado en varias diapositivas
+  js/senales.js          Líneas animadas de respiración y ritmo cardíaco
   js/iconos.js           Dibujos pequeños: logo, cuna y enfermera
   letras/                Tipografías, guardadas aquí para no depender de internet
 public/

@@ -103,6 +103,9 @@ footer { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr
 .onda:nth-child(3) { animation-delay: .5s; }
 @keyframes onda { 0%, 100% { opacity: .25; } 35% { opacity: 1; } }
 
+/* Línea de puntos que avanza */
+@keyframes viajar { to { background-position-x: 14px; } }
+
 /* ---------- Ventana con la cita de la fuente ---------- */
 dialog { width: min(640px, calc(100% - 32px)); max-height: 88%; padding: clamp(20px, 4vw, 34px); border: 0; border-radius: 10px; background: var(--fondo); color: var(--texto); }
 dialog::backdrop { background: #021c26c9; }

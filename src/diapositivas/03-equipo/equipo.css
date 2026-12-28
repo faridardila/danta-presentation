@@ -26,7 +26,6 @@
   background: radial-gradient(circle, #8fd3ea 2.5px, transparent 3px) 0 0 / 14px 5px;
   animation: viajar 1.2s linear infinite;
 }
-@keyframes viajar { to { background-position-x: 14px; } }
 .persona strong { margin-top: 8px; font: 700 19px/1.2 var(--letra-titulo); }
 
 @media (max-width: 640px) {

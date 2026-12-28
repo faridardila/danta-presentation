@@ -5,6 +5,7 @@
    ========================================================================== */
 import { Danta } from '../../js/nucleo.js';
 import { dibujos } from '../../js/dibujos.js';
+import { respiracion, corazon, trazo } from '../../js/senales.js';
 import './inicio.css';
 
 const { porId, todos, sinMovimiento } = Danta;
@@ -22,27 +23,6 @@ const POSICIONES = {
     camino: 'M520 232Q560 360 440 452'
   }
 };
-
-/* ---------- Forma de las señales (s = segundos) ---------- */
-const SEGUNDOS_POR_RESPIRACION = 2.2;
-const SEGUNDOS_POR_LATIDO = .48;
-
-const respiracion = s => Math.sin(s * Math.PI * 2 / SEGUNDOS_POR_RESPIRACION);
-const corazon = s => {
-  const fase = ((s + 100) % SEGUNDOS_POR_LATIDO) / SEGUNDOS_POR_LATIDO;
-  const golpe = Math.exp(-(((fase - .25) / .09) ** 2)) + .32 * Math.exp(-(((fase - .55) / .1) ** 2));
-  return golpe * 1.8 - .8;
-};
-
-/** Devuelve el trazo de una señal que avanza de derecha a izquierda */
-function trazo(senal, segundo, { ventana, x, ancho, y, alto, puntos }) {
-  let d = '';
-  for (let n = 0; n <= puntos; n++) {
-    const valor = senal(segundo - (1 - n / puntos) * ventana);
-    d += `${n ? 'L' : 'M'}${(x + n / puntos * ancho).toFixed(1)} ${(y - valor * alto).toFixed(1)}`;
-  }
-  return d;
-}
 
 /* ---------- Tarjetas de la plataforma ---------- */
 const CUNA_EN_ALERTA = 4;
