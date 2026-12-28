@@ -73,7 +73,7 @@ footer { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr
 .marcas i.actual { width: 40px; opacity: 1; }
 
 .selector { position: relative; justify-self: start; }
-#abrir-menu { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; }
+#abrir-menu { white-space: nowrap; display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; }
 #abrir-menu:focus-visible { outline: 0; text-decoration: underline 2px; text-underline-offset: 5px; }
 #abrir-menu svg { transition: transform .25s; }
 #abrir-menu[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -92,7 +92,8 @@ footer { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr
 @media (max-width: 640px) {
   footer { grid-template-columns: minmax(0, 1fr) auto; }
   .marcas { display: none; }
-  .pasos .boton { width: auto; }
+  .pasos { gap: 0; }
+  .pasos .boton { width: auto; padding-inline: 8px; }
 }
 
 /* ---------- Dibujos compartidos (js/dibujos.js) ---------- */

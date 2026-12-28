@@ -1,0 +1,11 @@
+#como-funciona { color: #fff; }
+
+/* Título arriba y modelo en todo el espacio que queda */
+#como-funciona .contenido {
+  display: flex; flex-direction: column; gap: clamp(12px, 2.5vh, 24px);
+  height: 100%; max-width: max(1240px, 91.2vw);
+  padding-block: clamp(14px, 3.5vh, 36px) 14px;
+}
+
+#modelo-3d { flex: 1; display: grid; place-items: center; min-height: 0; border-radius: 14px; background: #0a546d; }
+#modelo-3d canvas { display: block; width: 100%; height: 100%; }

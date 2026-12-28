@@ -12,6 +12,7 @@ import { Danta } from './js/nucleo.js';
 import inicio from './diapositivas/01-inicio/inicio.js';
 import problema from './diapositivas/02-problema/problema.js';
 import equipo from './diapositivas/03-equipo/equipo.js';
+import comoFunciona from './diapositivas/04-como-funciona/como-funciona.js';
 import mercado from './diapositivas/05-mercado/mercado.js';
 import fuentes from './diapositivas/99-fuentes/fuentes.js';
 // Guía de colores y letras, solo para el equipo
@@ -21,6 +22,7 @@ Danta.iniciar([
   inicio,
   problema,
   equipo,
+  comoFunciona,
   mercado,
   fuentes,
   // guiaVisual
