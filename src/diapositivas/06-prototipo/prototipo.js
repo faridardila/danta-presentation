@@ -3,8 +3,10 @@
    Una pantalla grande muestra lo que existe hoy de cada parte. Avanza sola una
    vez y se queda en la plataforma; también se puede tocar cada parte.
 
-   FALTAN el video o la animación del sensor (el formato no está decidido) y la
-   captura de la plataforma. Mientras tanto, se ve una ilustración.
+   FALTAN:
+     - El video o la animación del sensor (el formato no está decidido). Su
+       espacio queda vacío, con un aviso en la mitad.
+     - La captura de la plataforma. Mientras tanto, se ve una ilustración.
 
    Por ahora está listo para estos archivos, que aparecen solos:
      public/video/sensor.mp4                 video del sensor
@@ -29,8 +31,7 @@ const PARTES = [
   {
     id: 'sensor', nombre: 'Sensor', etapa: 2,
     texto: 'Usa radiofrecuencia para medir la respiración y el ritmo cardíaco sin tocar.',
-    video: 'video/sensor.mp4', modelo: 'modelos/sensor.glb', rotulo: 'Ilustración',
-    falta: 'Falta el video o la animación del sensor'
+    video: 'video/sensor.mp4', modelo: 'modelos/sensor.glb'
   },
   {
     id: 'ia', nombre: 'Inteligencia artificial', etapa: 1,
@@ -45,29 +46,8 @@ const PARTES = [
   }
 ];
 
-/* ---------- Ilustración del sensor ---------- */
-const SENSOR = `
-  <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice">
-    <!-- Persona -->
-    <g>
-      <path id="torso" d="M268 460Q262 268 352 236H448Q538 268 532 460Z" fill="#8fd3ea"/>
-      <path d="M372 236L400 264 428 236V196H372Z" fill="#b57a54"/>
-      <circle cx="400" cy="140" r="56" fill="#c58a63"/>
-      <path d="M342 146Q334 68 400 70T458 146Q446 110 404 106 356 108 342 146Z" fill="#1f120d"/>
-      <path d="M378 146v7M422 146v7" stroke="#1f120d" stroke-width="7" stroke-linecap="round"/>
-      <path d="M386 174q14 9 28 0" fill="none" stroke="#7d4a2e" stroke-width="5" stroke-linecap="round"/>
-    </g>
-    <!-- Sensor -->
-    <path d="M96 400H166M131 400V350" stroke="#c4dfe9" stroke-width="10" stroke-linecap="round"/>
-    <rect x="78" y="226" width="106" height="128" rx="9" fill="#2b86a5"/>
-    <g fill="#cfe6ee"><rect x="94" y="242" width="31" height="25" rx="3"/><rect x="137" y="242" width="31" height="25" rx="3"/><rect x="94" y="277" width="31" height="25" rx="3"/><rect x="137" y="277" width="31" height="25" rx="3"/></g>
-    <rect x="112" y="314" width="38" height="28" rx="3" fill="#06303f"/>
-    <!-- Ondas -->
-    <g fill="none" stroke="#8fd3ea" stroke-width="7" stroke-linecap="round"><path class="onda" d="M206 262q18 28 0 56"/><path class="onda" d="M230 246q29 44 0 88"/><path class="onda" d="M254 230q40 60 0 120"/></g>
-    <!-- Señal -->
-    <rect x="566" y="196" width="208" height="150" rx="12" fill="#0a4d64"/>
-    <path id="senal-sensor" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-  </svg>`;
+/* ---------- Espacio del sensor, mientras llega el video o la animación ---------- */
+const SENSOR = nota('Falta el video o la animación del sensor') || '<span class="rotulo">Demostración en preparación</span>';
 
 /* ---------- Esquema de la inteligencia artificial ---------- */
 const IA = `
@@ -112,13 +92,15 @@ const PLATAFORMA = `
     ${[0, 1, 2, 3, 4, 5].map(ficha).join('')}
   </svg>`;
 
-const ILUSTRACIONES = { sensor: SENSOR, ia: IA, plataforma: PLATAFORMA };
+const CONTENIDO = { sensor: SENSOR, ia: IA, plataforma: PLATAFORMA };
 
 /* ---------- Piezas de la diapositiva ---------- */
 const vista = p => `
   <div class="vista" data-parte="${p.id}">
-    <div class="medio ilustracion" aria-hidden="true">${ILUSTRACIONES[p.id]}</div>
-    <span class="rotulo">${p.rotulo}</span>
+    ${p.id === 'sensor'
+      ? `<div class="medio espacio">${CONTENIDO[p.id]}</div>`
+      : `<div class="medio ilustracion" aria-hidden="true">${CONTENIDO[p.id]}</div>`}
+    <span class="rotulo"${p.rotulo ? '' : ' hidden'}>${p.rotulo ?? ''}</span>
     ${p.falta ? nota(p.falta) : ''}
   </div>`;
 
@@ -139,7 +121,9 @@ const caja = id => document.querySelector(`.vista[data-parte="${id}"]`);
 /** Muestra uno de los medios de la caja y su rótulo */
 function elegirMedio(vista, medio, rotulo) {
   todos('.medio', vista).forEach(m => m.hidden = m !== medio);
-  vista.querySelector('.rotulo').textContent = rotulo;
+  const etiqueta = vista.querySelector(':scope > .rotulo');
+  etiqueta.textContent = rotulo;
+  etiqueta.hidden = !rotulo;
   actualizar();
 }
 
@@ -148,7 +132,6 @@ let visor = null;
 async function agregarSensor({ id, video: rutaVideo, modelo: rutaModelo }) {
   const vista = caja(id);
   const [hayVideo, hayModelo] = await Promise.all([existe(rutaVideo), existe(rutaModelo)]);
-  if (hayVideo || hayModelo) vista.querySelector('.falta')?.remove();
 
   let video, lienzo;
   if (hayVideo) {
@@ -174,7 +157,7 @@ async function agregarSensor({ id, video: rutaVideo, modelo: rutaModelo }) {
     } catch (error) {
       console.error('No se pudo mostrar el modelo del sensor:', error);
       lienzo.remove();
-      elegirMedio(vista, video ?? vista.querySelector('.ilustracion'), video ? 'Prototipo en desarrollo' : 'Ilustración');
+      elegirMedio(vista, video ?? vista.querySelector('.espacio'), video ? 'Prototipo en desarrollo' : '');
       return;
     }
   }
@@ -222,11 +205,6 @@ function mostrar(numero) {
 /* ---------- Movimiento de las ilustraciones ---------- */
 function dibujar(s) {
   const parte = PARTES[elegida].id;
-  if (parte === 'sensor') {
-    porId('senal-sensor').setAttribute('d', trazo(respiracion, s, { ventana: 5, x: 584, ancho: 172, y: 271, alto: 38, puntos: 60 }));
-    const pecho = 1 + .012 * respiracion(s);
-    porId('torso').setAttribute('transform', `translate(${400 * (1 - pecho)} ${460 * (1 - pecho)}) scale(${pecho})`);
-  }
   if (parte === 'ia') porId('senal-ia').setAttribute('d', trazo(respiracion, s, { ventana: 5, x: 5, ancho: 80, y: 20, alto: 13, puntos: 40 }));
   if (parte === 'plataforma') {
     todos('.ficha-respiracion').forEach((l, n) => l.setAttribute('d', trazo(respiracion, s + n * .7, { ventana: 6, x: 16, ancho: 196, y: 86, alto: n === CUNA_EN_ALERTA ? 4 : 13, puntos: 50 })));
