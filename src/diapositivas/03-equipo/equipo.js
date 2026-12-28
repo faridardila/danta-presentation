@@ -13,10 +13,10 @@ const { porId, todos } = Danta;
 
 // Danta es un accesorio: no se fabrica la cuna
 const EQUIPO = [
-  { nombre: 'Daniel Vargas', parte: 'El dispositivo', carrera: 'Diseño Industrial e Ingeniería Electrónica', foto: 'img/equipo/daniel.jpg', dibujo: 'dispositivo' },
+  { nombre: 'Daniel Vargas', parte: 'Diseño industrial y electrónico', carrera: 'Diseño Industrial e Ingeniería Electrónica', foto: 'img/equipo/daniel.jpg', dibujo: 'dispositivo' },
   { nombre: 'Diego Ruiz', parte: 'Diseño mecatrónico', carrera: 'Ingeniería Eléctrica', foto: 'img/equipo/diego.jpg', dibujo: 'sensor' },
   { nombre: 'Oscar Gutiérrez', parte: 'Análisis de negocio, modelo de IA', carrera: 'Ingeniería de Sistemas y Computación', foto: 'img/equipo/oscar.jpg', dibujo: 'ia' },
-  { nombre: 'Farid Ardila', parte: 'La plataforma', carrera: 'Ingeniería de Sistemas y Computación', foto: 'img/equipo/farid.jpg', dibujo: 'plataforma' }
+  { nombre: 'Farid Ardila', parte: 'Interfaces y validación', carrera: 'Ingeniería de Sistemas y Computación', foto: 'img/equipo/farid.jpg', dibujo: 'plataforma' }
 ];
 
 /* ---------- Dibujo de cada parte ---------- */
