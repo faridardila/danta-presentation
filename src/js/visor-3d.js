@@ -15,6 +15,7 @@
 
    Otras opciones:
      lado         desde qué lado se empieza a ver el objeto que gira
+     giro         grados que se gira el objeto sobre su eje vertical
      recorridos   caminos de puntos que avanzan: [{ desde, hacia, alto }]. Solo se
                   ven en la primera vista, para no tapar las demás
      alTocar      función que se llama cuando la persona mueve la cámara
@@ -33,7 +34,7 @@ const PUNTOS_POR_RECORRIDO = 5;
 const vector = ([x, y, z]) => new THREE.Vector3(x, y, z);
 const suavizar = t => t * t * (3 - 2 * t);
 
-export async function crearVisor(contenedor, ruta, { vistas = null, lado = [.7, .3, 1], recorridos = [], alTocar } = {}) {
+export async function crearVisor(contenedor, ruta, { vistas = null, lado = [.7, .3, 1], giro = 0, recorridos = [], alTocar } = {}) {
   /* ---------- Modelo ---------- */
   const draco = new DRACOLoader();
   const cargador = new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder);
@@ -53,6 +54,8 @@ export async function crearVisor(contenedor, ruta, { vistas = null, lado = [.7, 
   escena.add(luz, modelo);
 
   /* ---------- Cámara ---------- */
+  modelo.rotation.y = giro * Math.PI / 180;
+  modelo.updateMatrixWorld(true);
   const caja = new THREE.Box3().setFromObject(modelo, true);
   const radio = caja.getSize(new THREE.Vector3()).length() / 2;
   const camara = new THREE.PerspectiveCamera(ANGULO, 1, radio / 100, radio * 20);
