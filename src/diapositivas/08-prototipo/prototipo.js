@@ -30,7 +30,7 @@ const PARTES = [
     video: 'video/sensor.mp4', modelo: 'modelos/sensor.glb'
   },
   {
-    id: 'ia', nombre: 'Inteligencia artificial', avance: 1, estado: 'En diseño',
+    id: 'ia', nombre: 'Inteligencia artificial', avance: 2, estado: 'En entrenamiento',
     texto: 'Buscará separar un cambio real de un simple movimiento.'
   },
   {
