@@ -78,6 +78,9 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 /* Rótulo para lo que no es un dato real: "Datos simulados", "Diseño conceptual"... */
 .rotulo { display: inline-block; padding: 5px 12px; border: 2px dashed currentColor; border-radius: 6px; font-weight: 700; font-size: 15px; }
 
+/* Letra pequeña, como la de un anuncio */
+.letra-pequena { margin-top: 14px; font-size: 13px; text-align: right; color: light-dark(#6b7f87, #93a8b0); }
+
 /* Botones sobre un video o un modelo 3D, para cambiar lo que se ve */
 .alternar { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 4px; padding: 4px; border-radius: 24px; background: #06303fe0; }
 .alternar button { min-height: 40px; padding: 0 16px; border-radius: 20px; font-size: 15px; font-weight: 700; }

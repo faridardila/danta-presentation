@@ -1,0 +1,60 @@
+#viabilidad .entrada { margin-top: 12px; font-size: 21px; color: var(--texto-suave); }
+
+.viabilidad { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4.5vw, 64px); margin-top: clamp(14px, 3vh, 28px); }
+
+/* ---------- Ingresos y gastos ---------- */
+.equilibrio { display: block; width: 100%; }
+.equilibrio text { fill: var(--texto); font-size: 17px; }
+.equilibrio .eje { fill: var(--texto-suave); font-size: 15px; }
+.equilibrio .nombre-linea { font-weight: 700; }
+.guia { stroke: var(--linea); stroke-width: 1; }
+.ganancia { fill: var(--serie-1); opacity: .14; }
+.linea-gastos, .linea-ingresos { fill: none; stroke-width: 4; stroke-linecap: round; }
+.linea-gastos { stroke: var(--serie-2); }
+.linea-ingresos { stroke: var(--serie-1); }
+.cruce path { stroke: var(--texto); stroke-width: 2; stroke-dasharray: 4 5; }
+.cruce circle { fill: var(--texto); stroke: var(--fondo); stroke-width: 3; }
+.cruce text { font: 700 44px/1 var(--letra-titulo); }
+
+.dibujar .linea-gastos, .dibujar .linea-ingresos { stroke-dasharray: 1; animation: trazar 1.3s ease-in-out .5s backwards; }
+.dibujar .cruce, .dibujar .ganancia { animation: asomar .4s ease 1.6s backwards; }
+@keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes asomar { from { opacity: 0; } }
+
+/* ---------- Precio y escala ---------- */
+.negocio { display: grid; gap: clamp(20px, 4.5vh, 40px); }
+.negocio h3 { font-size: 21px; }
+.precio { margin-top: 8px; font-size: 19px; }
+.precio b { font: 700 32px/1.1 var(--letra-titulo); }
+.reparto { display: flex; gap: 2px; margin-top: 12px; }
+.reparto span { display: grid; place-content: center; height: 42px; font-size: 16px; font-weight: 700; white-space: nowrap; }
+.reparto span:first-child { background: #a9cbd8; color: #06222c; }
+.reparto span:last-child { border-radius: 0 6px 6px 0; background: var(--serie-1); color: light-dark(#fff, #06222c); }
+
+.escala { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) 5em; align-items: center; gap: 12px; margin-top: 12px; font-size: 17px; }
+.escala i { display: block; height: 30px; border-radius: 0 5px 5px 0; background: #a9cbd8; }
+.escala:last-child i { background: var(--serie-1); }
+.escala b { font: 700 21px/1 var(--letra-titulo); }
+
+/* ---------- Tabla y pie ---------- */
+#cifras-viabilidad { width: 100%; margin-top: 16px; border-collapse: collapse; }
+#cifras-viabilidad td { padding: 8px 6px; border-bottom: 1px solid var(--linea); }
+#cifras-viabilidad td:last-child { text-align: right; }
+.pie-viabilidad { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
+.pie-viabilidad .letra-pequena { margin: 0; }
+
+@media (max-width: 640px) {
+  .viabilidad { grid-template-columns: 1fr; gap: 14px; }
+  #viabilidad .entrada { font-size: 17px; }
+  .equilibrio text { font-size: 24px; }
+  .equilibrio .eje { font-size: 20px; }
+  .cruce text { font-size: 52px; }
+  .negocio { gap: 14px; }
+  .precio b { font-size: 26px; }
+  .precio { font-size: 17px; }
+  .reparto span { height: 34px; }
+  .escala { margin-top: 8px; }
+  .escala i { height: 22px; }
+  #cifras-viabilidad { font-size: 15px; }
+  .pie-viabilidad .letra-pequena { max-width: 11em; }
+}

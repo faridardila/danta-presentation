@@ -19,6 +19,7 @@ import comunidad from './diapositivas/06-comunidad/comunidad.js';
 import territorios from './diapositivas/07-territorios/territorios.js';
 import prototipo from './diapositivas/08-prototipo/prototipo.js';
 import porQueIa from './diapositivas/09-por-que-ia/por-que-ia.js';
+import viabilidad from './diapositivas/10-viabilidad/viabilidad.js';
 import traccion from './diapositivas/11-traccion/traccion.js';
 import cierre from './diapositivas/12-cierre/cierre.js';
 import fuentes from './diapositivas/99-fuentes/fuentes.js';
@@ -36,6 +37,7 @@ Danta.iniciar([
   territorios,
   prototipo,
   porQueIa,
+  viabilidad,
   traccion,
   cierre,
   fuentes,
