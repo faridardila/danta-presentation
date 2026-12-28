@@ -66,11 +66,12 @@ main { flex: 1; min-height: 0; }
 /* Botón "Fuente" en la esquina. Se crea solo si la diapositiva tiene `fuente` */
 .ver-fuente { position: absolute; right: 24px; bottom: 6px; padding: 0 6px; }
 
-/* ---------- Pie: selector de sección, Anterior y Siguiente ---------- */
+/* ---------- Pie: selector de sección, flechas para pasar ---------- */
 footer { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 6px max(5vw, 16px); }
 .pasos { display: flex; align-items: center; gap: clamp(8px, 2vw, 24px); }
-.pasos .boton { width: 106px; padding-inline: 10px; justify-content: center; border-color: transparent; }
-.pasos .boton:disabled { opacity: .4; cursor: default; }
+.flecha-paso { display: grid; place-items: center; width: 48px; height: 44px; border-radius: 22px; }
+.flecha-paso:hover:not(:disabled) { background: #8fd3ea40; }
+.flecha-paso:disabled { opacity: .35; cursor: default; }
 .marcas { display: flex; gap: 8px; }
 .marcas i { width: 16px; height: 7px; border-radius: 4px; background: currentColor; opacity: .35; transition: width .3s, opacity .3s; }
 .marcas i.actual { width: 40px; opacity: 1; }
@@ -95,8 +96,6 @@ footer { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr
 @media (max-width: 900px) { .marcas { display: none; } }
 @media (max-width: 640px) {
   footer { grid-template-columns: minmax(0, 1fr) auto; }
-  .pasos { gap: 0; }
-  .pasos .boton { width: auto; padding-inline: 8px; }
 }
 
 /* ---------- Dibujos compartidos (js/dibujos.js) ---------- */

@@ -22,7 +22,7 @@ npm run preview
 
 | Para | Usa |
 |---|---|
-| Avanzar o retroceder | Flechas del teclado, control de presentación o los botones de abajo |
+| Avanzar o retroceder | Flechas del teclado, control de presentación o las flechas de abajo |
 | Ir a una sección | El selector de abajo a la izquierda |
 | Pantalla completa | F11 |
 | Abrir directo en una sección | Agrega su id a la dirección: `#mercado` |
