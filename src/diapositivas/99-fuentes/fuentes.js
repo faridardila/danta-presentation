@@ -17,22 +17,7 @@ function mostrar(clave) {
     <p class="cita">${f.cita}</p>
     <p>${f.dato}</p>
     <p><b>Dónde:</b> ${f.donde}</p>
-    <p><b>Límites:</b> ${f.limites}</p>
-    <p><b>Revisado:</b> ${f.revisado}</p>
-    <div class="fila">
-      <a class="boton" href="${f.enlace}" target="_blank" rel="noopener">Abrir el documento</a>
-      <button class="enlace" id="copiar-cita">Copiar la cita</button>
-    </div>`;
-
-  porId('copiar-cita').onclick = async ({ target }) => {
-    try {
-      await navigator.clipboard.writeText(`${f.titulo}. ${f.cita} ${f.enlace}`);
-      target.textContent = 'Cita copiada';
-    } catch {
-      target.textContent = 'No se pudo copiar';
-    }
-    setTimeout(() => target.textContent = 'Copiar la cita', 1800);
-  };
+    <a class="boton" href="${f.enlace}" target="_blank" rel="noopener">Abrir el documento <svg class="flecha" role="img" aria-label="(se abre en otra pestaña)"><use href="#flecha-afuera"/></svg></a>`;
 
   porId('elegir-fuente').value = clave;
   const botones = todos('.lista-fuentes button');

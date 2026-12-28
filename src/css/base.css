@@ -66,6 +66,9 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 }
 .boton[aria-pressed="true"] { background: var(--texto); color: var(--fondo); border-color: var(--texto); }
 
+/* Flecha de los botones que abren otra pestaña */
+.boton .flecha { flex: none; width: 17px; height: 17px; }
+
 /* Botón que parece enlace */
 .enlace { min-height: 44px; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
 

@@ -8,9 +8,11 @@
      cita      autores, revista y año
      dato      qué dice, con la cifra exacta
      donde     página o tabla para comprobarlo
+     enlace    dirección del documento
+
+   Notas para el equipo, no se muestran en la presentación:
      limites   qué NO se puede afirmar con ese dato
      revisado  'Documento completo', 'Tabla original', 'Solo el resumen'...
-     enlace    dirección del documento
    ========================================================================== */
 
 export const fuentes = {

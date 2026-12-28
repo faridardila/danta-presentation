@@ -105,7 +105,10 @@ export default {
   ajustar: false,
 
   html: `
-    <h2>Una cuna que vigila al recién nacido sin tocarlo</h2>
+    <div class="presentacion">
+      <h2><svg class="logo" aria-hidden="true"><use href="#danta-logo"/></svg>Somos Danta</h2>
+      <p>Una cuna que vigila al recién nacido sin tocarlo</p>
+    </div>
 
     <svg id="escena" role="img" aria-label="Un bebé duerme en una cuna. El sensor de arriba capta su respiración y su ritmo cardíaco, y las señales llegan a una plataforma en el computador">
 
