@@ -10,8 +10,6 @@ Pon aquí las fotos con estos nombres exactos, en minúscula:
 Aparecen solas en la diapositiva "Equipo". Mientras falte una, se ve el espacio reservado.
 
 Para que las cuatro se vean parejas:
-  - Foto vertical, de la cintura o el pecho hacia arriba
-  - Proporción 4:5, por ejemplo 800 x 1000 píxeles
-  - Cara centrada y en el tercio de arriba
-  - Mismo fondo y misma luz para todos
+  - Foto vertical, de lejos, donde se vea qué está haciendo la persona
+  - Proporción 3:4, por ejemplo 900 x 1200 píxeles
   - Menos de 500 KB cada una

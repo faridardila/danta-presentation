@@ -92,9 +92,9 @@ footer { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr
 #menu button:hover { background: var(--resalte); }
 #menu button[aria-current] { background: var(--danta); color: #fff; font-weight: 700; }
 
+@media (max-width: 900px) { .marcas { display: none; } }
 @media (max-width: 640px) {
   footer { grid-template-columns: minmax(0, 1fr) auto; }
-  .marcas { display: none; }
   .pasos { gap: 0; }
   .pasos .boton { width: auto; padding-inline: 8px; }
 }

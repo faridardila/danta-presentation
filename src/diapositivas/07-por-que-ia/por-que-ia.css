@@ -1,0 +1,46 @@
+#por-que-ia { color: #fff; }
+#por-que-ia h2 { max-width: 25em; }
+#por-que-ia .contenido { max-width: min(1240px, 158vh); padding-block: clamp(14px, 3vh, 36px); }
+
+.alarmas { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 5vw, 72px); margin-top: clamp(16px, 3.5vh, 32px); }
+
+/* ---------- Reloj de 24 horas ---------- */
+.alarmas figure { margin: 0; text-align: center; }
+.alarmas figure svg { display: block; width: min(100%, 390px); margin: auto; }
+#dia path { stroke: #3b94b0; stroke-width: 2.6; stroke-linecap: round; }
+#dia .suena { stroke: var(--acento); }
+.alarmas text { fill: #fff; text-anchor: middle; }
+#cuantas { font: 700 66px/1 var(--letra-titulo); }
+.alarmas .unidad { font-size: 17px; }
+.alarmas figcaption { margin-top: 14px; font-size: 18px; }
+
+/* ---------- Las dos formas de ver la misma señal ---------- */
+.comparacion { display: grid; gap: 14px; }
+.fila-senal { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; padding: 14px 18px 8px; border-radius: 14px; background: var(--noche); text-align: left; }
+.titulo-senal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.titulo-senal b { font: 700 21px/1.2 var(--letra-titulo); }
+.titulo-senal span { font-size: 16px; color: #cfe6ee; }
+.cuenta { font-size: 18px; }
+.cuenta b { font: 700 34px/1 var(--letra-titulo); }
+.fila-senal svg { grid-column: 1 / -1; display: block; width: 100%; }
+
+.rango { fill: #12506a; }
+.linea { fill: none; stroke: #fff; stroke-width: 3; stroke-linejoin: round; }
+.aviso { fill: var(--acento); opacity: 0; transition: opacity .3s; }
+.aviso.visible { opacity: 1; }
+.movio rect { fill: #8fd3ea; opacity: .28; }
+.movio text { fill: #8fd3ea; font-size: 19px; }
+
+.nota-senal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; font-size: 15px; }
+.muestra-rango::before { content: ""; display: inline-block; width: 24px; height: 12px; margin-right: 8px; border-radius: 2px; background: #12506a; box-shadow: 0 0 0 1px #8fd3ea; }
+
+@media (max-width: 640px) {
+  .alarmas { grid-template-columns: 1fr; gap: 14px; }
+  .alarmas figure svg { width: 150px; }
+  .alarmas figcaption { margin-top: 6px; font-size: 16px; }
+  .comparacion { gap: 10px; }
+  .fila-senal { padding: 8px 12px 2px; }
+  .titulo-senal span { font-size: 15px; }
+}
+/* Deja libre la esquina del botón "Fuente" */
+@media (max-width: 900px) { #por-que-ia .contenido { padding-bottom: 48px; } }

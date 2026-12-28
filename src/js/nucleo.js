@@ -87,8 +87,11 @@ export const Danta = {
       const escala = disponible / necesario - .005;
 
       if (necesario > disponible) {
-        contenido.style.zoom = Math.max(.68, escala);
-        if (escala < .68) seccion.style.overflowY = 'auto';
+        // Al reducir, los dibujos ganan ancho y crecen; por eso se vuelve a medir
+        let zoom = Math.max(.68, escala);
+        contenido.style.zoom = zoom;
+        while (seccion.scrollHeight > disponible && zoom > .68) contenido.style.zoom = zoom -= .02;
+        if (seccion.scrollHeight > disponible) seccion.style.overflowY = 'auto';
       } else {
         const crecer = Math.min(1.6, innerWidth / 1360, escala);
         if (crecer > 1.03) contenido.style.zoom = crecer;
