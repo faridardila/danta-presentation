@@ -1,0 +1,19 @@
+#cierre { color: #fff; }
+
+/* Igual que en la diapositiva Danta: el logo va con el título, así que se oculta el
+   del encabezado y se usa su espacio */
+.en-cierre .marca { opacity: 0; visibility: hidden; }
+#cierre { top: -44px; }
+#cierre .contenido {
+  display: flex; flex-direction: column; gap: clamp(20px, 5vh, 64px);
+  height: 100%; max-width: max(1240px, 91.2vw);
+  padding-block: clamp(14px, 3.5vh, 36px) 10px;
+}
+
+.invitacion h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .26em; font-size: clamp(36px, 5.2vw, 110px); line-height: 1.1; }
+.invitacion .danta-junto { display: flex; align-items: center; gap: .26em; }
+.invitacion .logo { flex: none; width: 1.75em; height: 1.4em; }
+.invitacion .nombre { flex: none; width: 2.8em; height: .794em; }
+.invitacion p { max-width: 27em; margin-top: .4em; font-size: clamp(18px, 1.9vw, 40px); line-height: 1.35; text-wrap: balance; }
+
+.escena-final { display: block; flex: 1; width: 100%; min-height: 0; overflow: visible; }
