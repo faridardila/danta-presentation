@@ -1,12 +1,14 @@
 #como-funciona { color: #fff; }
 
-/* Título arriba y video en todo el espacio que queda */
+/* Título arriba y la sala en todo el espacio que queda */
 #como-funciona .contenido {
   display: flex; flex-direction: column; gap: clamp(12px, 2.5vh, 24px);
   height: 100%; max-width: max(1240px, 91.2vw);
-  padding-block: clamp(14px, 3.5vh, 36px) 14px;
+  padding-block: clamp(10px, 2vh, 24px) 14px;
 }
+#como-funciona h2 { max-width: none; font-size: clamp(28px, 3.2vw, 60px); }
 
-#sala-animada { flex: 1; display: grid; place-content: center; justify-items: center; gap: 16px; min-height: 0; overflow: hidden; border-radius: 14px; background: #0a546d; }
-#sala-animada video { display: block; width: 100%; height: 100%; object-fit: contain; }
-#sala-animada:has(video) { display: block; background: none; }
+.sala-3d { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 14px; background: #0a546d; }
+#sala-animada { display: grid; place-content: center; position: absolute; inset: 0; }
+#sala-animada canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+#sala-animada canvas:active { cursor: grabbing; }

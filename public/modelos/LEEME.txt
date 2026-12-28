@@ -1,14 +1,28 @@
 MODELOS 3D
 
-El formato de la sala y del sensor todavía no está decidido. Si van como modelo
-3D, se guardan en esta carpeta.
+  sala.glb      Diapositiva "Cómo funciona": la sala de neonatos completa
+  sensor.glb    Diapositiva "Prototipo", parte Sensor: el prototipo con su
+                brazo, su prensa y su caja de procesamiento
 
-FALTA
-  - La animación de la sala de neonatos, para "Cómo funciona"
-  - El video o la animación del sensor, para "Prototipo"
+Son versiones livianas para la web. Los originales no se suben al repositorio:
 
-SI SE USA UN MODELO 3D
-  - sensor.glb aparece solo en "Prototipo"
-  - La sala en 3D todavía no está conectada a "Cómo funciona"
-  - Formato GLB, de menos de 10 MB, con los materiales dentro del archivo
-  - Sin subir el archivo original (.blend, .step, .f3d)
+                 Original    Aquí
+  sala.glb       44 MB       1,2 MB
+  sensor.glb     14,8 MB     0,6 MB
+
+QUÉ CAMBIÓ EN LA SALA AL ALIGERARLA
+  - Se dejó la escena "01 | Raspberry Pi + estación". La otra variante, con
+    todo en el computador central, no está incluida
+  - Se quitó la puerta de acceso: el archivo original la trae suelta en el
+    centro de la sala y tapa las cunas
+  - Las paredes de acrílico de las cunas quedaron transparentes
+  - Se simplificaron las piezas pequeñas del sensor y se quitó la placa que va
+    escondida dentro de la caja
+
+PARA REEMPLAZAR UN MODELO
+  1. Exportar en formato GLB, con los materiales incluidos
+  2. Aligerarlo:
+     npx @gltf-transform/cli optimize original.glb sensor.glb --compress draco
+  3. Guardarlo aquí con el mismo nombre
+  4. Si cambia la posición de las cunas o del computador, ajustar VISTAS y DATOS
+     en src/diapositivas/04-como-funciona/como-funciona.js

@@ -12,11 +12,6 @@
 .visor canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .visor canvas:active { cursor: grabbing; }
 
-/* Botones Video / Modelo 3D */
-.alternar { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 4px; padding: 4px; border-radius: 24px; background: #06303fe0; }
-.alternar button { min-height: 40px; padding: 0 16px; border-radius: 20px; font-size: 15px; font-weight: 700; }
-.alternar button[aria-pressed="true"] { background: #fff; color: #06303f; }
-
 /* ---------- Esquema de la IA ---------- */
 .flujo { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr; align-items: center; gap: 7%; height: 100%; padding: 9% 5% 4%; font-size: 16px; line-height: 1.25; text-align: center; }
 .entradas, .salidas { display: grid; gap: 22px; }
@@ -52,7 +47,6 @@
   .parte-prototipo { padding: 10px 14px; }
   .parte-prototipo .texto { display: none; }
   .vista > .rotulo { right: 7px; top: 6px; padding: 1px 7px; font-size: 13px; }
-  .alternar { left: 6px; bottom: 6px; }
   .flujo { gap: 5%; padding: 11% 3% 3%; font-size: 13px; }
   .entradas, .salidas { gap: 10px; }
   .nodo { padding: 7px 4px; gap: 2px; }

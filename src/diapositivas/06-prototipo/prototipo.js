@@ -3,16 +3,11 @@
    Una pantalla grande muestra lo que existe hoy de cada parte. Avanza sola una
    vez y se queda en la plataforma; también se puede tocar cada parte.
 
-   FALTAN:
-     - El video o la animación del sensor (el formato no está decidido). Su
-       espacio queda vacío, con un aviso en la mitad.
-     - La captura de la plataforma. Mientras tanto, se ve una ilustración.
-
-   Por ahora está listo para estos archivos, que aparecen solos:
-     public/video/sensor.mp4                 video del sensor
-     public/modelos/sensor.glb               modelo 3D del sensor
-     public/img/prototipo/plataforma.png     captura de la plataforma
-   Si hay video y modelo, salen dos botones para alternarlos.
+   Usa estos archivos, que aparecen solos cuando existen:
+     public/modelos/sensor.glb               modelo 3D del prototipo
+     public/video/sensor.mp4                 FALTA: el sensor real funcionando
+     public/img/prototipo/plataforma.png     FALTA: captura de la plataforma
+   Si hay video y modelo del sensor, salen dos botones para alternarlos.
    ========================================================================== */
 import { Danta } from '../../js/nucleo.js';
 import { existe, crearVideo, nota } from '../../js/archivos.js';
@@ -151,7 +146,7 @@ async function agregarSensor({ id, video: rutaVideo, modelo: rutaModelo }) {
     try {
       // Three.js se descarga solo si hay un modelo que mostrar
       const { crearVisor } = await import('../../js/visor-3d.js');
-      visor = await crearVisor(lienzo, rutaModelo);
+      visor = await crearVisor(lienzo, rutaModelo, { lado: [-.75, .4, -1] });
       if (sinMovimiento) visor.quieto();
       actualizar();
     } catch (error) {

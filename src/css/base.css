@@ -78,10 +78,16 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 /* Rótulo para lo que no es un dato real: "Datos simulados", "Diseño conceptual"... */
 .rotulo { display: inline-block; padding: 5px 12px; border: 2px dashed currentColor; border-radius: 6px; font-weight: 700; font-size: 15px; }
 
+/* Botones sobre un video o un modelo 3D, para cambiar lo que se ve */
+.alternar { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 4px; padding: 4px; border-radius: 24px; background: #06303fe0; }
+.alternar button { min-height: 40px; padding: 0 16px; border-radius: 20px; font-size: 15px; font-weight: 700; }
+.alternar button[aria-pressed="true"] { background: #fff; color: #06303f; }
+@media (max-width: 860px) { .alternar { left: 6px; bottom: 6px; } }
+
 /* Nota que dice qué falta. Solo se ve con npm run dev */
 .falta { padding: 4px 10px; border-radius: 6px; background: #ffcf5c; color: #06222c; font-size: 14px; line-height: 1.4; }
 .vista > .falta { position: absolute; left: 12px; bottom: 12px; }
-.espacio .falta, #sala-animada .falta { padding: 10px 20px; font-size: clamp(17px, 1.7vw, 24px); font-weight: 700; }
+.espacio .falta { padding: 10px 20px; font-size: clamp(17px, 1.7vw, 24px); font-weight: 700; }
 
 /* Quien pide menos movimiento en su equipo ve la página quieta */
 @media (prefers-reduced-motion: reduce) {
