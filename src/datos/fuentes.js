@@ -82,6 +82,28 @@ export const fuentes = {
     enlace: 'https://www.minsalud.gov.co/Normativa/anexosproyectos/Memoria%20Justificativa%20Proyecto%20de%20Resolucio%CC%81n%20RNPT_BPN_220726.pdf'
   },
 
+  'uci-neonatal': {
+    nombre: 'Departamentos sin UCI neonatal',
+    titulo: 'Boletín de acceso y oportunidad N.° 6',
+    cita: 'Centro de pensamiento Así Vamos en Salud, 2025. Resumen publicado por Consultorsalud.',
+    dato: 'Amazonas, Chocó, Guainía, Guaviare, Vaupés y Vichada no tienen cuidado intensivo neonatal.',
+    donde: 'Lista de reducciones en servicios esenciales.',
+    limites: 'Se leyó el resumen en Consultorsalud, Portafolio y Blu Radio, no el boletín. Habla solo de cuidado intensivo: puede haber básico o intermedio.',
+    revisado: 'Solo el resumen en prensa',
+    enlace: 'https://consultorsalud.com/acceso-a-la-salud-enfrenta-su-peor-crisis/'
+  },
+
+  'medicos-territorio': {
+    nombre: 'Médicos por departamento',
+    titulo: 'Análisis de Situación de Salud, Colombia 2024',
+    cita: 'Ministerio de Salud y Protección Social.',
+    dato: 'En 2023 había 25,4 médicos por cada 10.000 habitantes en el país, 5,6 en Chocó y 5,56 en Vaupés.',
+    donde: 'Capítulo 3, acceso a servicios de salud, mapa 9.',
+    limites: 'Son médicos de todas las áreas, no de neonatología. El guion usa cifras de 2024 (Chocó 0,53 y Vaupés 0,83 por cada 1.000) que no se han podido comprobar.',
+    revisado: 'Solo un extracto',
+    enlace: 'https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/ED/PSP/asis-colombia-2024.pdf'
+  },
+
   'deficit-enfermeras': {
     nombre: 'Déficit de enfermeras',
     titulo: 'Déficit de enfermeras en Colombia aumenta la sobrecarga del sistema de salud',

@@ -15,9 +15,9 @@ const { porId, todos, sinMovimiento } = Danta;
 /* ---------- Lo que se puede cambiar ---------- */
 const SEGUNDOS_POR_PERSONA = 3;
 
-// En el orden en que viaja la información: cuna, sensor, IA y plataforma
+// En el orden en que viaja la información. Danta es un accesorio: no se fabrica la cuna
 const EQUIPO = [
-  { nombre: 'Daniel Vargas', parte: 'La cuna', carrera: 'Diseño Industrial e Ingeniería Electrónica', foto: 'img/equipo/daniel.jpg', dibujo: 'cuna' },
+  { nombre: 'Daniel Vargas', parte: 'El dispositivo', carrera: 'Diseño Industrial e Ingeniería Electrónica', foto: 'img/equipo/daniel.jpg', dibujo: 'dispositivo' },
   { nombre: 'Diego Ruiz', parte: 'El sensor', carrera: 'Ingeniería Eléctrica', foto: 'img/equipo/diego.jpg', dibujo: 'sensor' },
   { nombre: 'Oscar Gutiérrez', parte: 'La inteligencia artificial', carrera: 'Ingeniería de Sistemas y Computación', foto: 'img/equipo/oscar.jpg', dibujo: 'ia' },
   { nombre: 'Farid Ardila', parte: 'La plataforma', carrera: 'Ingeniería de Sistemas y Computación', foto: 'img/equipo/farid.jpg', dibujo: 'plataforma' }
@@ -28,9 +28,10 @@ const tarjetas = [0, 1, 2, 3, 4, 5].map(n =>
   `<rect x="${31 + n % 3 * 47}" y="${39 + (n > 2 ? 35 : 0)}" width="42" height="30" rx="3" fill="${n === 4 ? 'var(--acento)' : '#cfe6ee'}"/>`).join('');
 
 const DIBUJOS = {
-  cuna: `<svg viewBox="0 30 460 470">${dibujos.cuna}</svg>`,
+  // Prensa, brazo, caja y cabezal, sobre el borde de una cuna
+  dispositivo: `<svg viewBox="150 40 330 262"><rect x="150" y="199" width="280" height="12" rx="6" fill="#4fa9c6"/>${dibujos.accesorio}</svg>`,
 
-  // Es la misma cuna, vista de cerca dentro de un círculo
+  // El cabezal sobre el bebé, visto de cerca dentro de un círculo
   sensor: `<svg viewBox="125 5 230 230">
     <clipPath id="lente"><circle cx="240" cy="120" r="108"/></clipPath>
     <circle cx="240" cy="120" r="108" fill="var(--noche)"/>

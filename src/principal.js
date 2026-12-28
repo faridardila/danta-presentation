@@ -15,8 +15,10 @@ import danta from './diapositivas/02-danta/danta.js';
 import equipo from './diapositivas/03-equipo/equipo.js';
 import comoFunciona from './diapositivas/04-como-funciona/como-funciona.js';
 import mercado from './diapositivas/05-mercado/mercado.js';
-import prototipo from './diapositivas/06-prototipo/prototipo.js';
-import porQueIa from './diapositivas/07-por-que-ia/por-que-ia.js';
+import comunidad from './diapositivas/06-comunidad/comunidad.js';
+import territorios from './diapositivas/07-territorios/territorios.js';
+import prototipo from './diapositivas/08-prototipo/prototipo.js';
+import porQueIa from './diapositivas/09-por-que-ia/por-que-ia.js';
 import fuentes from './diapositivas/99-fuentes/fuentes.js';
 // Guía de colores y letras, solo para el equipo
 // import guiaVisual from './diapositivas/_guia-visual/guia-visual.js';
@@ -28,6 +30,8 @@ Danta.iniciar([
   equipo,
   comoFunciona,
   mercado,
+  comunidad,
+  territorios,
   prototipo,
   porQueIa,
   fuentes,

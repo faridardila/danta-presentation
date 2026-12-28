@@ -33,7 +33,7 @@ export const Danta = {
        id:       'mercado',            // único, sin espacios ni tildes
        nombre:   'Mercado',            // lo que se lee en el menú
        fondo:    'claro',              // 'sala', 'noche', 'claro' o 'azul'
-       fuente:   'camas',              // opcional: clave de datos/fuentes.js
+       fuente:   'camas',              // opcional: clave de datos/fuentes.js, o varias: ['a', 'b']
        ajustar:  true,                 // opcional: false si llena la pantalla sola
        html:     `...`,
        iniciar(seccion) {},            // opcional: una vez, al cargar
@@ -101,10 +101,12 @@ export const Danta = {
 
   /* ---------- Ventana con la cita ---------- */
   mostrarFuente(clave) {
-    const fuente = fuentes[clave];
-    this.porId('cita-titulo').textContent = fuente.titulo;
-    this.porId('cita-texto').textContent = fuente.cita;
-    this.porId('cita-enlace').href = fuente.enlace;
+    this.porId('citas').innerHTML = [clave].flat().map(c => fuentes[c]).map(fuente => `
+      <div class="cita-fuente">
+        <h2>${fuente.titulo}</h2>
+        <p>${fuente.cita}</p>
+        <a class="boton" href="${fuente.enlace}" target="_blank" rel="noopener">Abrir el documento <svg class="flecha" role="img" aria-label="(se abre en otra pestaña)"><use href="#flecha-afuera"/></svg></a>
+      </div>`).join('');
     this.porId('ventana-fuente').showModal();
   },
 

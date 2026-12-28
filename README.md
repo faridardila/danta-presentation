@@ -1,6 +1,6 @@
 # Danta
 
-Presentación web de **Danta**, una cuna inteligente en desarrollo que busca medir la respiración y el ritmo cardíaco del recién nacido sin tocarlo.
+Presentación web de **Danta**, un accesorio en desarrollo que vuelve inteligente la cuna: busca medir la respiración y el ritmo cardíaco del recién nacido sin tocarlo.
 
 Autor: **Deivid Farid Ardila Herrera** ([@faridardila](https://github.com/faridardila)), equipo Danta, Universidad Nacional de Colombia. GSSC 2027.
 
@@ -58,6 +58,10 @@ public/                  Videos, modelos y fotos (ver la tabla de abajo)
 | `public/img/equipo/diego.jpg` | Equipo | Falta |
 
 Con estos nombres exactos, cada archivo aparece solo en su diapositiva. Cada carpeta tiene un `LEEME.txt` con el formato y el tamaño recomendados.
+
+## Mapa
+
+El mapa de Colombia se adaptó de [@svg-maps/colombia](https://www.npmjs.com/package/@svg-maps/colombia), basado en [MapSVG](https://mapsvg.com), con licencia CC BY 4.0.
 
 ## Tipografías
 

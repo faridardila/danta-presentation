@@ -114,5 +114,6 @@ dialog { width: min(640px, calc(100% - 32px)); max-height: 88%; padding: clamp(2
 dialog::backdrop { background: #021c26c9; }
 dialog h2 { padding-right: 48px; font-size: 24px; line-height: 1.2; }
 dialog p { margin: 14px 0 20px; color: var(--texto-suave); }
+.cita-fuente + .cita-fuente { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--linea); }
 .cerrar { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
 .cerrar:hover { background: var(--resalte); }

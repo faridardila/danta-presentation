@@ -56,7 +56,7 @@ export default {
   ajustar: false,      // la sala ocupa todo el espacio libre
 
   html: `
-    <h2>Una cuna inteligente conectada a una plataforma</h2>
+    <h2>Un accesorio para la cuna, conectado a una plataforma</h2>
     <div class="sala-3d">
       <div id="sala-animada" role="img" aria-label="Sala de neonatos en 3D: cuatro cunas con el sensor de Danta conectadas a un computador central"><span class="rotulo">Cargando la sala</span></div>
       <div class="alternar" id="vistas-sala" hidden>${VISTAS.map(v => `<button>${v.nombre}</button>`).join('')}</div>

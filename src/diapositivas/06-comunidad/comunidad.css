@@ -1,0 +1,27 @@
+#comunidad { color: #fff; }
+#comunidad h2 { max-width: none; }
+
+/* Los tres comparten el mismo piso */
+.ganan { display: grid; grid-template-columns: 1fr 1.15fr 1fr; margin-top: clamp(16px, 4vh, 36px); text-align: center; }
+.gana { transition: opacity .5s; }
+.con-turno .gana { opacity: .4; }
+.con-turno .gana.turno { opacity: 1; }
+.figura { display: flex; justify-content: center; align-items: flex-end; height: 290px; border-bottom: 5px solid #0a546d; }
+.figura svg { display: block; height: 86%; }
+.gana:nth-child(2) .figura svg { height: 100%; }
+.gana h3 { margin-top: 18px; font-size: 26px; }
+.gana p { max-width: 15em; margin: 6px auto 0; font-size: 20px; line-height: 1.35; text-wrap: balance; }
+
+#homi { width: fit-content; max-width: 100%; margin: clamp(18px, 4vh, 34px) auto 0; padding: 12px 24px; border-radius: 12px; background: var(--noche); font-size: 19px; line-height: 1.4; text-align: center; text-wrap: balance; }
+.activa .contenido > #homi { opacity: 0; transition: opacity .6s; }
+.activa .contenido > #homi.visible { opacity: 1; }
+
+@media (max-width: 640px) {
+  .solo-ancho { display: none; }
+  .ganan { grid-template-columns: 1fr; gap: 14px; text-align: left; }
+  .gana { display: grid; grid-template-columns: 120px 1fr; grid-template-rows: 1fr 1fr; column-gap: 16px; }
+  .figura { grid-row: 1 / 3; height: 130px; }
+  .gana h3 { align-self: end; margin: 0; font-size: 21px; }
+  .gana p { margin: 4px 0 0; font-size: 17px; }
+  #homi { padding: 10px 14px; font-size: 16px; }
+}
