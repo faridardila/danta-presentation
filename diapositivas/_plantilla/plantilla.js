@@ -9,7 +9,7 @@
   Danta.diapositiva({
     id: 'mi-diapositiva',        // sin espacios ni tildes
     nombre: 'Mi diapositiva',    // lo que se lee en el menú
-    fondo: 'claro',              // 'sala', 'noche' o 'claro'
+    fondo: 'claro',              // 'sala', 'noche', 'claro' o 'azul'
     // fuente: 'camas',          // clave de datos/fuentes.js, si muestra una cifra
 
     html: `

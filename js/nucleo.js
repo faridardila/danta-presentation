@@ -32,7 +32,7 @@ const Danta = {
      Danta.diapositiva({
        id:       'mercado',            // único, sin espacios ni tildes
        nombre:   'Mercado',            // lo que se lee en el menú
-       fondo:    'claro',              // 'sala', 'noche' o 'claro'
+       fondo:    'claro',              // 'sala', 'noche', 'claro' o 'azul'
        fuente:   'camas',              // opcional: clave de datos/fuentes.js
        ajustar:  true,                 // opcional: false si llena la pantalla sola
        html:     `...`,
@@ -57,7 +57,7 @@ const Danta = {
       d.seccion.classList.toggle('activa', d === nueva);
       d.seccion.inert = d !== nueva;
     });
-    document.body.className = 'fondo-' + nueva.fondo;
+    document.body.className = `fondo-${nueva.fondo} desde-${anterior?.fondo}`;
     document.documentElement.style.setProperty('--noche-activa', nueva.fondo === 'sala' ? 0 : 1);
 
     this.porId('seccion-actual').textContent = nueva.nombre;

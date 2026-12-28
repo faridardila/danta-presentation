@@ -24,7 +24,8 @@ css/estructura.css    Fondo, encabezado, pie y cambio entre diapositivas
 datos/fuentes.js      Todas las fuentes, con su enlace y sus límites
 diapositivas/         Una carpeta por diapositiva, con su .js y su .css
 js/nucleo.js          Hace funcionar la presentación (casi nunca se toca)
-js/iconos.js          Dibujos reutilizables: logo, cuna y enfermera
+js/iconos.js          Dibujos pequeños: logo, cuna y enfermera
+js/dibujos.js         Dibujo grande de la cuna, usado en varias diapositivas
 img/                  Fotos y capturas
 modelos/              Modelos 3D (.glb)
 letras/               Tipografías, guardadas aquí para no depender de internet
