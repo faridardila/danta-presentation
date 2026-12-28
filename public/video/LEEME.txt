@@ -1,19 +1,14 @@
 VIDEOS
 
-  sala.mp4      Diapositiva "Cómo funciona"
-                La sala de neonatos animada: el bebé cambia, el sensor lo nota,
-                la plataforma avisa y la enfermera llega directo a esa cuna.
-                Duración: 12 a 15 segundos. Se reproduce una vez y queda en el
-                último cuadro, así que termina en una imagen que se entienda.
+El formato de la sala y del sensor todavía no está decidido. Si van como video,
+se guardan en esta carpeta.
 
-  sensor.mp4    Diapositiva "Prototipo", parte Sensor
-                El sensor REAL captando la respiración de alguien del equipo.
-                Deben verse a la vez la persona y la señal.
-                Duración: 5 a 10 segundos. Se repite solo.
+FALTA
+  - La animación de la sala de neonatos, para "Cómo funciona"
+  - El video o la animación del sensor, para "Prototipo"
 
-Para los dos:
-  - Horizontal, 16:9, 1920 x 1080
-  - Formato MP4 con códec H.264 (el que abre cualquier navegador)
-  - Sin sonido: se reproducen en silencio
-  - Menos de 10 MB cada uno
-  - Sin bebés ni pacientes reales
+SI SE USA VIDEO
+  - sala.mp4 y sensor.mp4 aparecen solos en su diapositiva
+  - Horizontal, 16:9, sin sonido y de menos de 10 MB
+  - La sala: 12 a 15 segundos. El sensor: 5 a 10 segundos
+  - Sin bebés ni pacientes reales: el repositorio es público

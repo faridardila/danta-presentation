@@ -47,19 +47,18 @@ src/
 public/                  Videos, modelos y fotos (ver la tabla de abajo)
 ```
 
-## Dónde va cada video, modelo y foto
+## Qué falta y dónde va
 
-Con estos nombres exactos, cada archivo **aparece solo** en su diapositiva. No hay que tocar el código.
-
-| Archivo | Diapositiva | Qué es |
+| Falta | Diapositiva | Carpeta |
 |---|---|---|
-| `public/video/sala.mp4` | Cómo funciona | Animación de la sala de neonatos con todo el sistema |
-| `public/modelos/sensor.glb` | Prototipo, Sensor | Modelo 3D del sensor; se puede girar |
-| `public/video/sensor.mp4` | Prototipo, Sensor | El sensor real captando la respiración |
-| `public/img/prototipo/plataforma.png` | Prototipo, Plataforma | Captura de la plataforma con datos simulados |
-| `public/img/equipo/daniel.jpg`, `diego.jpg`, `oscar.jpg`, `farid.jpg` | Equipo | Fotos verticales |
+| Animación de la sala de neonatos | Cómo funciona | `public/video/` o `public/modelos/`, según el formato |
+| Video o animación del sensor | Prototipo, Sensor | `public/video/` o `public/modelos/`, según el formato |
+| Captura de la plataforma, con datos simulados | Prototipo, Plataforma | `public/img/prototipo/plataforma.png` |
+| Fotos verticales del equipo | Equipo | `public/img/equipo/`: `daniel.jpg`, `diego.jpg`, `oscar.jpg`, `farid.jpg` |
 
-Con `npm run dev`, una nota amarilla en la diapositiva recuerda qué archivo falta. Cada carpeta tiene un `LEEME.txt` con el tamaño y el formato recomendados.
+El formato de la sala y del sensor **no está decidido**. Por ahora, estos nombres aparecen solos en su diapositiva: `video/sala.mp4`, `video/sensor.mp4` y `modelos/sensor.glb`. Para usar otro formato hay que ajustar el código de esa diapositiva.
+
+Con `npm run dev`, una nota amarilla recuerda qué falta en cada diapositiva.
 
 ## Tipografías
 

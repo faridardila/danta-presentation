@@ -3,16 +3,17 @@
    Una pantalla grande muestra lo que existe hoy de cada parte. Avanza sola una
    vez y se queda en la plataforma; también se puede tocar cada parte.
 
-   AQUÍ VAN:
-     public/video/sensor.mp4                 el sensor real funcionando
-     public/modelos/sensor.glb               el modelo 3D del sensor
-     public/img/prototipo/plataforma.png     captura de la plataforma
+   FALTAN el video o la animación del sensor (el formato no está decidido) y la
+   captura de la plataforma. Mientras tanto, se ve una ilustración.
 
-   Aparecen solos al ponerlos ahí. Mientras falten, se ve una ilustración. Si
-   están el video y el modelo del sensor, salen dos botones para alternarlos.
+   Por ahora está listo para estos archivos, que aparecen solos:
+     public/video/sensor.mp4                 video del sensor
+     public/modelos/sensor.glb               modelo 3D del sensor
+     public/img/prototipo/plataforma.png     captura de la plataforma
+   Si hay video y modelo, salen dos botones para alternarlos.
    ========================================================================== */
 import { Danta } from '../../js/nucleo.js';
-import { existe, crearVideo, faltan } from '../../js/archivos.js';
+import { existe, crearVideo, nota } from '../../js/archivos.js';
 import { respiracion, corazon, trazo } from '../../js/senales.js';
 import './prototipo.css';
 
@@ -28,7 +29,8 @@ const PARTES = [
   {
     id: 'sensor', nombre: 'Sensor', etapa: 2,
     texto: 'Usa radiofrecuencia para medir la respiración y el ritmo cardíaco sin tocar.',
-    video: 'video/sensor.mp4', modelo: 'modelos/sensor.glb', rotulo: 'Ilustración'
+    video: 'video/sensor.mp4', modelo: 'modelos/sensor.glb', rotulo: 'Ilustración',
+    falta: 'Falta el video o la animación del sensor'
   },
   {
     id: 'ia', nombre: 'Inteligencia artificial', etapa: 1,
@@ -38,7 +40,8 @@ const PARTES = [
   {
     id: 'plataforma', nombre: 'Plataforma', etapa: 3,
     texto: 'Muestra a cada bebé y avisa quién necesita atención.',
-    imagen: 'img/prototipo/plataforma.png', rotulo: 'Ilustración'
+    imagen: 'img/prototipo/plataforma.png', rotulo: 'Ilustración',
+    falta: 'Falta la captura de la plataforma'
   }
 ];
 
@@ -116,7 +119,7 @@ const vista = p => `
   <div class="vista" data-parte="${p.id}">
     <div class="medio ilustracion" aria-hidden="true">${ILUSTRACIONES[p.id]}</div>
     <span class="rotulo">${p.rotulo}</span>
-    ${p.video || p.imagen ? faltan([p.video, p.modelo, p.imagen].filter(Boolean)) : ''}
+    ${p.falta ? nota(p.falta) : ''}
   </div>`;
 
 const avance = etapa => `
@@ -145,9 +148,7 @@ let visor = null;
 async function agregarSensor({ id, video: rutaVideo, modelo: rutaModelo }) {
   const vista = caja(id);
   const [hayVideo, hayModelo] = await Promise.all([existe(rutaVideo), existe(rutaModelo)]);
-  const pendientes = [!hayVideo && rutaVideo, !hayModelo && rutaModelo].filter(Boolean);
-  const nota = vista.querySelector('.faltan');
-  if (nota) nota.outerHTML = pendientes.length ? faltan(pendientes) : '';
+  if (hayVideo || hayModelo) vista.querySelector('.falta')?.remove();
 
   let video, lienzo;
   if (hayVideo) {
@@ -193,7 +194,7 @@ async function agregarCaptura({ id, imagen: ruta, nombre }) {
   const vista = caja(id), imagen = document.createElement('img');
   Object.assign(imagen, { src: ruta, alt: `Captura: ${nombre}`, className: 'medio' });
   vista.prepend(imagen);
-  vista.querySelector('.faltan')?.remove();
+  vista.querySelector('.falta')?.remove();
   elegirMedio(vista, imagen, 'Datos simulados');
 }
 

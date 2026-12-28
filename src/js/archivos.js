@@ -20,7 +20,5 @@ export function crearVideo(ruta, { repetir }) {
   return video;
 }
 
-/** Nota que dice qué archivo falta. Solo se ve con npm run dev, nunca en la página publicada */
-export const faltan = rutas => import.meta.env.DEV
-  ? `<span class="faltan">Falta: ${rutas.map(r => `<b>public/${r}</b>`).join(' y ')}</span>`
-  : '';
+/** Nota que dice qué falta. Solo se ve con npm run dev, nunca en la página publicada */
+export const nota = texto => import.meta.env.DEV ? `<span class="falta">${texto}</span>` : '';
