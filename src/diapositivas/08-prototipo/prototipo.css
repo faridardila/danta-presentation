@@ -9,6 +9,11 @@
 .vista video, .vista img { object-fit: cover; }
 .vista > .rotulo { position: absolute; right: 14px; top: 13px; border-style: solid; border-color: transparent; background: #06303fe0; font-size: 14px; }
 
+.capturas { background: #fff; }
+.vista .captura { position: absolute; inset: 0; width: 100%; height: 100%; object-position: top; opacity: 0; transition: opacity .6s; }
+.vista .captura.visible { opacity: 1; }
+.capturas .letra-pequena { position: absolute; right: 10px; bottom: 8px; margin: 0; padding: 1px 8px; border-radius: 6px; background: #ffffffd9; color: #5c7078; }
+
 .visor canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .visor canvas:active { cursor: grabbing; }
 

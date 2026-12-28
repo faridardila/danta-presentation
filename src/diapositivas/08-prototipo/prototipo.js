@@ -6,18 +6,19 @@
    Usa estos archivos, que aparecen solos cuando existen:
      public/modelos/sensor.glb               modelo 3D del prototipo
      public/video/sensor.mp4                 FALTA: el sensor real funcionando
-     public/img/prototipo/plataforma.png     FALTA: captura de la plataforma
+     public/img/prototipo/plataforma-1.png   capturas de la plataforma (y -2 y -3)
    Si hay video y modelo del sensor, salen dos botones para alternarlos.
    ========================================================================== */
 import { Danta } from '../../js/nucleo.js';
 import { existe, crearVideo, nota } from '../../js/archivos.js';
-import { respiracion, corazon, trazo } from '../../js/senales.js';
+import { respiracion, trazo } from '../../js/senales.js';
 import './prototipo.css';
 
 const { porId, todos, sinMovimiento } = Danta;
 
 /* ---------- Lo que se puede cambiar ---------- */
 const SEGUNDOS_POR_PARTE = 5;
+const SEGUNDOS_POR_CAPTURA = 2.5;
 
 // avance: cuántas de las 3 barras se llenan. estado: el texto que las acompaña
 
@@ -33,9 +34,7 @@ const PARTES = [
   },
   {
     id: 'plataforma', nombre: 'Plataforma', avance: 2, estado: 'Probada con usuarios',
-    texto: 'Muestra a cada bebé y avisa quién necesita atención.',
-    imagen: 'img/prototipo/plataforma.png', rotulo: 'Ilustración',
-    falta: 'Falta la captura de la plataforma'
+    texto: 'Muestra a cada bebé y avisa quién necesita atención.'
   }
 ];
 
@@ -63,38 +62,24 @@ const IA = `
     </div>
   </div>`;
 
-/* ---------- Ilustración de la plataforma ---------- */
-const CUNA_EN_ALERTA = 1;
-const ficha = n => {
-  const x = 40 + n % 3 * 246, y = 92 + (n > 2 ? 170 : 0), alerta = n === CUNA_EN_ALERTA;
-  return `<g transform="translate(${x} ${y})" color="${alerta ? '#06222c' : '#0d6a89'}">
-    <rect width="228" height="152" rx="10" fill="${alerta ? 'var(--acento)' : '#e3f0f5'}"/>
-    <svg x="14" y="12" width="42" height="50"><use href="#cuna-pequena"/></svg>
-    <rect x="70" y="20" width="${alerta ? 84 : 110}" height="11" rx="5" fill="${alerta ? '#06222c' : '#a9cbd8'}"/><rect x="70" y="40" width="64" height="11" rx="5" fill="${alerta ? '#06222c80' : '#a9cbd8'}"/>
-    ${alerta ? '<path d="M196 16q14 2 14 20l6 12h-40l6-12q0-18 14-20zM189 51h14q-2 7-7 7t-7-7z" fill="#06222c"/>' : ''}
-    <path class="ficha-respiracion" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-    <path class="ficha-corazon" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" opacity=".6"/>
-  </g>`;
-};
-const PLATAFORMA = `
-  <svg viewBox="0 0 800 450">
-    <rect width="800" height="450" fill="#fff"/>
-    <rect width="800" height="66" fill="#0d6a89"/>
-    <svg x="36" y="13" width="50" height="40" color="#fff"><use href="#danta-logo"/></svg>
-    <svg x="94" y="19" width="92" height="27" color="#fff"><use href="#danta-palabra"/></svg>
-    ${[0, 1, 2, 3, 4, 5].map(ficha).join('')}
-  </svg>`;
+/* ---------- Capturas de la plataforma, una tras otra ---------- */
+const CAPTURAS = [
+  { imagen: 'img/prototipo/plataforma-1.png', descripcion: 'Resumen de la plataforma con las alertas del día por tipo' },
+  { imagen: 'img/prototipo/plataforma-2.png', descripcion: 'Monitor de un bebé con su frecuencia cardíaca, su respiración y sus alertas' },
+  { imagen: 'img/prototipo/plataforma-3.png', descripcion: 'Lista de dispositivos registrados y su estado' }
+];
+const PLATAFORMA = CAPTURAS.map((c, n) => `<img class="captura${n ? '' : ' visible'}" src="${c.imagen}" alt="${c.descripcion}">`).join('')
+  + '<span class="letra-pequena">Datos simulados</span>';
 
 const CONTENIDO = { sensor: SENSOR, ia: IA, plataforma: PLATAFORMA };
 
 /* ---------- Piezas de la diapositiva ---------- */
 const vista = p => `
   <div class="vista" data-parte="${p.id}">
-    ${p.id === 'sensor'
-      ? `<div class="medio espacio">${CONTENIDO[p.id]}</div>`
+    ${p.id !== 'ia'
+      ? `<div class="medio ${p.id === 'sensor' ? 'espacio' : 'capturas'}">${CONTENIDO[p.id]}</div>`
       : `<div class="medio ilustracion" aria-hidden="true">${CONTENIDO[p.id]}</div>`}
     <span class="rotulo"${p.rotulo ? '' : ' hidden'}>${p.rotulo ?? ''}</span>
-    ${p.falta ? nota(p.falta) : ''}
   </div>`;
 
 const avance = p => `
@@ -165,13 +150,16 @@ async function agregarSensor({ id, video: rutaVideo, modelo: rutaModelo }) {
   }
 }
 
-async function agregarCaptura({ id, imagen: ruta, nombre }) {
-  if (!await existe(ruta)) return;
-  const vista = caja(id), imagen = document.createElement('img');
-  Object.assign(imagen, { src: ruta, alt: `Captura: ${nombre}`, className: 'medio' });
-  vista.prepend(imagen);
-  vista.querySelector('.falta')?.remove();
-  elegirMedio(vista, imagen, 'Datos simulados');
+let relevo = 0;
+/** Empieza en la primera captura y pasa a la siguiente cada pocos segundos */
+function rotarCapturas(rotar) {
+  clearInterval(relevo);
+  if (!rotar) return;
+  const capturas = todos('.captura');
+  let actual = 0;
+  const ver = () => capturas.forEach((c, n) => c.classList.toggle('visible', n === actual));
+  ver();
+  relevo = setInterval(() => { actual = (actual + 1) % capturas.length; ver(); }, SEGUNDOS_POR_CAPTURA * 1000);
 }
 
 /* ---------- Cambiar de parte ---------- */
@@ -179,6 +167,7 @@ let elegida = 0, activa = false;
 
 /** Reproduce solo lo que se está viendo y detiene lo demás */
 function actualizar() {
+  rotarCapturas(activa && PARTES[elegida].id === 'plataforma');
   todos('.vista').forEach((v, n) => {
     const video = v.querySelector('video');
     if (video) activa && n === elegida && !video.hidden ? video.play().catch(() => {}) : video.pause();
@@ -199,10 +188,6 @@ function mostrar(numero) {
 function dibujar(s) {
   const parte = PARTES[elegida].id;
   if (parte === 'ia') porId('senal-ia').setAttribute('d', trazo(respiracion, s, { ventana: 5, x: 5, ancho: 80, y: 20, alto: 13, puntos: 40 }));
-  if (parte === 'plataforma') {
-    todos('.ficha-respiracion').forEach((l, n) => l.setAttribute('d', trazo(respiracion, s + n * .7, { ventana: 6, x: 16, ancho: 196, y: 86, alto: n === CUNA_EN_ALERTA ? 4 : 13, puntos: 50 })));
-    todos('.ficha-corazon').forEach((l, n) => l.setAttribute('d', trazo(corazon, s + n * .3, { ventana: 3, x: 16, ancho: 196, y: 126, alto: 11, puntos: 90 })));
-  }
 }
 
 let turnos = [];
@@ -235,7 +220,6 @@ export default {
     PARTES.forEach((_, n) => { mostrar(n); dibujar(20.4); });
     mostrar(0);
     agregarSensor(PARTES.find(p => p.id === 'sensor'));
-    agregarCaptura(PARTES.find(p => p.id === 'plataforma'));
   },
   alEntrar() {
     activa = true;

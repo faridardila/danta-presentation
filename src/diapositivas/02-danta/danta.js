@@ -46,7 +46,7 @@ function acomodar() {
   const escena = porId('escena');
 
   escena.setAttribute('viewBox', p.lienzo);
-  escena.setAttribute('preserveAspectRatio', enCelular ? 'xMidYMid' : 'xMidYMax');
+  escena.setAttribute('preserveAspectRatio', enCelular ? 'xMidYMid' : 'xMaxYMax');
   porId('grupo-cuna').setAttribute('transform', mover(p.cuna));
   porId('grupo-senales').setAttribute('transform', mover(p.senales));
   porId('grupo-computador').setAttribute('transform', mover(p.computador));

@@ -1,6 +1,15 @@
-CAPTURA DE LA PLATAFORMA
+CAPTURAS DE LA PLATAFORMA
 
-  plataforma.png    Diapositiva "Prototipo", parte Plataforma
+  plataforma-1.png    Resumen con las alertas por tipo
+  plataforma-2.png    Monitor de un bebé
+  plataforma-3.png    Dispositivos registrados
 
-  - Horizontal, 16:9, 1920 x 1080
-  - Con datos simulados. Nunca con nombres ni datos de pacientes reales
+Salen una tras otra en la diapositiva "Prototipo", parte Plataforma. Para agregar o
+quitar una, se cambia la lista CAPTURAS en src/diapositivas/08-prototipo/prototipo.js
+
+Las actuales miden unos 500 píxeles de ancho y se ven borrosas en un proyector.
+Para reemplazarlas:
+  - Mismo nombre, horizontal, 16:9, por ejemplo 1600 x 900 píxeles
+  - Con datos simulados
+  - Sin nombres, correos ni teléfonos, y sin el nombre de un hospital ni la marca
+    anterior. El repositorio es público
