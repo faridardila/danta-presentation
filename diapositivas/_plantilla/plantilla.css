@@ -1,0 +1,2 @@
+/* Empieza cada regla con el id de tu diapositiva para no afectar las demás */
+#mi-diapositiva .entrada { max-width: 62ch; margin-top: 14px; color: var(--texto-suave); }

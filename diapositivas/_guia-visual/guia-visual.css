@@ -1,0 +1,23 @@
+#guia-visual .contenido { display: grid; gap: clamp(16px, 3vh, 30px); }
+#guia-visual .suave { max-width: 66ch; margin-top: 12px; color: var(--texto-suave); }
+
+.colores { display: grid; grid-template-columns: 3fr 1.5fr 1.5fr 1fr; overflow: hidden; border: 1px solid var(--linea); border-radius: 8px; }
+.colores button { display: flex; flex-direction: column; justify-content: flex-end; min-height: 122px; padding: 16px; font-size: 15px; line-height: 1.35; text-align: left; }
+.colores b { font: 700 20px/1.2 var(--letra-titulo); }
+
+.tres-columnas { display: grid; grid-template-columns: 1.15fr 1.15fr 1fr; align-items: start; gap: 24px 3.5vw; }
+.tres-columnas > div { display: grid; gap: 12px; }
+.muestra { font: 700 clamp(36px, 4vw, 52px)/1 var(--letra-titulo); }
+.muestra-color { width: 18px; height: 18px; border-radius: 50%; }
+
+.logos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.logos div { display: grid; justify-items: center; gap: 10px; padding: 18px; border-radius: 8px; }
+.logos svg:first-child { width: min(100%, 130px); aspect-ratio: 600 / 482; }
+.logos svg:last-child { width: min(80%, 110px); aspect-ratio: 790 / 224; }
+
+@media (max-width: 640px) {
+  .colores { grid-template-columns: 1fr 1fr; }
+  .colores button { min-height: 88px; padding: 10px 12px; }
+  .tres-columnas { grid-template-columns: 1fr; gap: 16px; }
+  #guia-visual .solo-escritorio { display: none; }
+}

@@ -1,0 +1,81 @@
+/* ==========================================================================
+   COLORES, LETRAS Y ESTILOS COMUNES
+   Si cambias un color aquí, cambia en toda la presentación.
+   ========================================================================== */
+
+@font-face { font-family: Quicksand; font-weight: 700; font-display: swap; src: url(../letras/quicksand-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: Figtree; font-weight: 700; font-display: swap; src: url(../letras/figtree-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400; font-display: swap; src: url(../letras/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 700; font-display: swap; src: url(../letras/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2"); }
+
+:root {
+  /* light-dark(claro, oscuro): el segundo valor se usa si el equipo está en modo oscuro */
+  color-scheme: light dark;
+
+  /* Marca */
+  --danta: #0d6a89;                               /* azul principal */
+  --noche: #06303f;                               /* escena de la madrugada */
+  --acento: #ff8a66;                              /* SOLO para lo que pide atención */
+
+  /* Fondo y texto */
+  --fondo: light-dark(#fff, #08222c);
+  --texto: light-dark(#0b2a35, #eef8fb);
+  --texto-suave: light-dark(#45616c, #a9c6d0);
+  --linea: light-dark(#c9dbe2, #23505f);
+  --resalte: light-dark(#e9f4f8, #0d3340);
+
+  /* Gráficos: se distinguen también con daltonismo */
+  --serie-1: light-dark(#006a92, #1186b0);
+  --serie-2: light-dark(#d9822b, #c9772a);
+  --serie-3: light-dark(#35aad6, #3fabd6);
+
+  /* Letras */
+  --letra-titulo: Quicksand, "Arial Rounded MT Bold", sans-serif;
+  --letra-texto: "Atkinson Hyperlegible Next", Verdana, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; margin: 0; }
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 17px/1.5 var(--letra-texto);
+}
+
+h1, h2, h3 { margin: 0; font-family: var(--letra-titulo); font-weight: 700; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(28px, 3.7vw, 46px); }
+h3 { font-size: 20px; }
+p { margin: 0; }
+
+button, a { font: inherit; color: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+/* Botón con borde. aria-pressed="true" lo muestra seleccionado */
+.boton {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 8px 18px;
+  border: 2px solid currentColor; border-radius: 22px;
+  font-weight: 700; text-decoration: none;
+}
+.boton[aria-pressed="true"] { background: var(--texto); color: var(--fondo); border-color: var(--texto); }
+
+/* Botón que parece enlace */
+.enlace { min-height: 44px; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Elementos en fila que bajan de línea si no caben */
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* Rótulo para lo que no es un dato real: "Datos simulados", "Diseño conceptual"... */
+.rotulo { display: inline-block; padding: 5px 12px; border: 2px dashed currentColor; border-radius: 6px; font-weight: 700; font-size: 15px; }
+
+/* Quien pide menos movimiento en su equipo ve la página quieta */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

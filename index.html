@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danta | Monitoreo neonatal sin contacto</title>
+  <meta name="description" content="Danta es una cuna inteligente, en desarrollo, que busca medir la respiración y el ritmo cardíaco del recién nacido sin tocarlo.">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/estructura.css">
+
+  <!-- ESTILOS DE CADA DIAPOSITIVA -->
+  <link rel="stylesheet" href="diapositivas/01-inicio/inicio.css">
+  <link rel="stylesheet" href="diapositivas/02-problema/problema.css">
+  <link rel="stylesheet" href="diapositivas/03-mercado/mercado.css">
+  <link rel="stylesheet" href="diapositivas/99-fuentes/fuentes.css">
+  <!-- <link rel="stylesheet" href="diapositivas/_guia-visual/guia-visual.css"> -->
+</head>
+<body class="fondo-sala">
+
+  <!-- Sala neonatal de fondo. Se oscurece al salir de la portada -->
+  <div class="sala" aria-hidden="true">
+    <svg class="dibujo" viewBox="0 0 1600 760" preserveAspectRatio="xMinYMax slice">
+      <!-- Pared -->
+      <rect width="1600" height="760" fill="#12708f"/>
+      <rect y="408" width="1600" height="210" fill="#0f6380"/><rect y="400" width="1600" height="10" fill="#3b94b0"/>
+      <!-- Piso -->
+      <rect y="600" width="1600" height="18" fill="#0a4d64"/><rect y="618" width="1600" height="142" fill="#0b566f"/><path d="M0 700L1600 660V760H0Z" fill="#fff" opacity=".035"/>
+      <!-- Cortina -->
+      <g class="decorado" transform="scale(.54 1)"><path d="M0 0H112Q120 200 106 330T116 604H0Z" fill="#2f8dab"/><path d="M22 0Q30 300 20 604H42Q50 300 42 0ZM74 0Q84 300 72 604H92Q104 300 92 0Z" fill="#4aa3bf"/></g>
+      <!-- Panel de pared -->
+      <rect x="150" y="300" width="640" height="46" rx="8" fill="#2584a2"/>
+      <rect x="150" y="300" width="640" height="9" rx="4" fill="#4aa3bf"/><g fill="#0f6380"><circle cx="196" cy="327" r="10"/><circle cx="230" cy="327" r="10"/><rect x="258" y="317" width="34" height="20" rx="4"/><circle cx="700" cy="327" r="10"/><circle cx="734" cy="327" r="10"/></g><g fill="#bfe5f0"><circle cx="196" cy="327" r="4"/><circle cx="230" cy="327" r="4"/><circle cx="700" cy="327" r="4"/><circle cx="734" cy="327" r="4"/></g>
+      <!-- Suero -->
+      <g class="decorado" transform="translate(-42 6)"><g stroke="#7fc0d5" stroke-width="7" stroke-linecap="round" fill="none"><path d="M166 236V640M138 246Q138 236 148 236H184Q194 236 194 246M132 652L166 632L200 652"/></g><rect x="176" y="256" width="36" height="58" rx="8" fill="#cfeaf3" opacity=".85"/><path d="M176 284h36v22q0 8-8 8h-20q-8 0-8-8z" fill="#8fd3ea"/><path d="M194 314Q196 380 172 420" stroke="#bfe5f0" stroke-width="3" fill="none"/></g>
+    </svg>
+    <div class="sombra"></div>
+    <svg class="reloj" viewBox="0 0 120 120"><circle class="marco" cx="60" cy="60" r="56"/><circle class="cara" cx="60" cy="60" r="49"/><path d="M60 16v9M60 95v9M16 60h9M95 60h9" stroke="#0a4d64" stroke-width="5" stroke-linecap="round"/><path d="M82 21.900l-2.500 4.300M98.100 38l-4.300 2.500M98.100 82l-4.300-2.500M82 98.100l-2.500-4.300M38 98.100l2.500-4.300M21.900 82l4.300-2.500M21.900 38l4.300 2.500M38 21.900l2.500 4.300" stroke="#0a4d64" stroke-width="2.500" stroke-linecap="round"/><g class="aguja horas"><path d="M60 64V37" stroke="#0a4d64" stroke-width="8" stroke-linecap="round"/></g><g class="aguja minutos"><path d="M60 68V23" stroke="#0d6a89" stroke-width="4" stroke-linecap="round"/></g><circle cx="60" cy="60" r="5.500" fill="var(--acento)"/></svg>
+  </div>
+  <div class="hoja"></div>
+
+  <header>
+    <button class="marca" id="marca" aria-label="Danta, ir al inicio">
+      <svg class="logo" aria-hidden="true"><use href="#danta-logo"/></svg>
+      <svg class="nombre" aria-hidden="true"><use href="#danta-palabra"/></svg>
+    </button>
+  </header>
+
+  <!-- Aquí se insertan las diapositivas -->
+  <main id="diapositivas"></main>
+
+  <footer>
+    <nav class="selector" aria-label="Secciones">
+      <button id="abrir-menu" aria-expanded="false" aria-controls="menu">
+        <span id="seccion-actual"></span>
+        <svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1.5 7.5L7 2l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div id="menu"></div>
+    </nav>
+    <div class="pasos">
+      <button class="boton" id="anterior">Anterior</button>
+      <div class="marcas" id="marcas" aria-hidden="true"></div>
+      <button class="boton" id="siguiente">Siguiente</button>
+    </div>
+  </footer>
+
+  <dialog id="ventana-fuente" aria-labelledby="cita-titulo">
+    <button class="cerrar" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <h2 id="cita-titulo"></h2>
+    <p id="cita-texto"></p>
+    <a class="boton" id="cita-enlace" target="_blank" rel="noopener">Abrir el documento</a>
+  </dialog>
+
+  <script src="js/iconos.js"></script>
+  <script src="js/nucleo.js"></script>
+  <script src="datos/fuentes.js"></script>
+
+  <!-- DIAPOSITIVAS: el orden de estas líneas es el orden de la presentación -->
+  <script src="diapositivas/01-inicio/inicio.js"></script>
+  <script src="diapositivas/02-problema/problema.js"></script>
+  <script src="diapositivas/03-mercado/mercado.js"></script>
+  <script src="diapositivas/99-fuentes/fuentes.js"></script>
+  <!-- Guía de colores y letras, solo para el equipo: quita el comentario (aquí y arriba) para verla -->
+  <!-- <script src="diapositivas/_guia-visual/guia-visual.js"></script> -->
+
+  <script>Danta.iniciar();</script>
+</body>
+</html>

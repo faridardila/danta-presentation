@@ -1,0 +1,50 @@
+#problema { color: #fff; --texto: #fff; --fondo: var(--noche); }
+#problema .contenido { padding-bottom: 56px; }
+#problema h2 { max-width: 16.5em; }
+
+/* ---------- Sala con las cunas ---------- */
+.cunas-zona { position: relative; max-width: min(100%, 104vh); margin: clamp(8px, 2vh, 24px) auto 0; padding-top: 10.5%; }
+.cunas { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cunas button { position: relative; display: flex; align-items: flex-end; padding: 0 6%; border-radius: 12px; color: #d5e8ef; transition: color .3s; }
+.cunas .cama { display: block; width: 100%; aspect-ratio: 100 / 120; }
+.cunas .atendida { color: #8fd3ea; }
+.cunas .con-alarma { color: var(--acento); }
+
+/* La séptima cuna solo se ve llena hasta el 80 %: es el ",8" de 6,8 */
+.cunas .parcial .cama { -webkit-mask: linear-gradient(90deg, #000 80%, #0004 80%); mask: linear-gradient(90deg, #000 80%, #0004 80%); }
+
+/* ---------- Bebé: duerme o llora ---------- */
+.cunas .cara { fill: none; stroke: var(--noche); stroke-width: 1.8; stroke-linecap: round; }
+.cunas .llora, .cunas .campana { visibility: hidden; }
+.cunas .con-alarma .llora, .cunas .con-alarma .campana { visibility: visible; }
+.cunas .con-alarma .duerme { visibility: hidden; }
+.cunas .con-alarma .bebe { animation: llanto .28s ease-in-out infinite alternate; }
+@keyframes llanto { to { transform: translateY(-1.6px); } }
+
+/* ---------- Campana de alarma ---------- */
+.cunas .campana { position: absolute; left: 18%; bottom: 100%; width: 64%; aspect-ratio: 1; margin-bottom: 4%; }
+.cunas .con-alarma .campana g { transform-origin: 50px 22px; animation: repicar .5s ease-in-out infinite alternate; }
+.cunas .con-alarma .campana .eco { animation: eco .8s ease-out infinite; }
+@keyframes repicar { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+@keyframes eco { 50% { opacity: .15; } }
+
+/* ---------- Enfermera ---------- */
+#enfermera-zona { position: absolute; left: 0; bottom: 7%; display: grid; justify-items: center; width: calc(100% / 7); pointer-events: none; transition: transform .55s cubic-bezier(.3, .8, .3, 1); }
+#enfermera-zona svg { width: 80%; aspect-ratio: 80 / 165; }
+#enfermera-zona.camina svg { animation: paso .3s ease-in-out 2 alternate; }
+@keyframes paso { to { transform: translateY(-4%); } }
+
+/* ---------- Regla que cuenta hasta 6,8 ---------- */
+.regla { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); max-width: min(100%, 104vh); margin: 6px auto 0; padding-top: 16px; font: 700 22px/1.1 var(--letra-titulo); color: #9fc6d3; text-align: center; }
+.regla::before { content: ""; position: absolute; left: 0; top: 2px; width: 96.6%; height: 12px; border: solid #fff; border-width: 0 4px 4px; }
+.regla span { padding-top: 6px; transition: color .3s; }
+.regla .atendida { color: #8fd3ea; }
+.regla .total { padding-top: 4px; color: #fff; font-size: clamp(30px, 4vw, 50px); line-height: .95; }
+.regla small { display: block; font: 400 16px/1.2 var(--letra-texto); }
+
+@media (max-width: 640px) {
+  #problema .contenido { padding-top: 70px; }
+  .cunas button { min-height: 62px; }
+  .regla { font-size: 17px; }
+  .regla small { font-size: 13px; }
+}
