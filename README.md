@@ -56,7 +56,7 @@ public/                  Videos, modelos y fotos (ver la tabla de abajo)
 | `public/video/sensor.mp4`: el sensor real funcionando | Prototipo, Sensor | Falta |
 | `public/img/prototipo/plataforma-1.png`, `-2` y `-3` | Prototipo, Plataforma | Listas, redibujadas de las capturas. Mejor reemplazarlas por las originales |
 | `public/img/plataforma/antes.png` y `despues.png` | Tracción | Listas, en baja resolución. Reemplazar por las originales |
-| `public/img/equipo/diego.jpg` | Equipo | Falta |
+| `public/img/equipo/`: una foto por integrante | Equipo | Listas |
 
 Con estos nombres exactos, cada archivo aparece solo en su diapositiva. Cada carpeta tiene un `LEEME.txt` con el formato y el tamaño recomendados.
 

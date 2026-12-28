@@ -1,6 +1,6 @@
 /* ==========================================================================
    EQUIPO (guion: escena 2)
-   Cada integrante con su foto y la parte de Danta que construye. Se ven los
+   Cada integrante con su foto y su rol. Se ven los
    cuatro desde el principio. Al tocar a una persona, se resalta.
 
    Las fotos van en public/img/equipo/ (ver LEEME.txt de esa carpeta).
@@ -11,11 +11,11 @@ import './equipo.css';
 
 const { porId, todos } = Danta;
 
-// En el orden en que viaja la información. Danta es un accesorio: no se fabrica la cuna
+// Danta es un accesorio: no se fabrica la cuna
 const EQUIPO = [
   { nombre: 'Daniel Vargas', parte: 'El dispositivo', carrera: 'Diseño Industrial e Ingeniería Electrónica', foto: 'img/equipo/daniel.jpg', dibujo: 'dispositivo' },
-  { nombre: 'Diego Ruiz', parte: 'El sensor', carrera: 'Ingeniería Eléctrica', foto: 'img/equipo/diego.jpg', dibujo: 'sensor' },
-  { nombre: 'Oscar Gutiérrez', parte: 'La inteligencia artificial', carrera: 'Ingeniería de Sistemas y Computación', foto: 'img/equipo/oscar.jpg', dibujo: 'ia' },
+  { nombre: 'Diego Ruiz', parte: 'Diseño mecatrónico', carrera: 'Ingeniería Eléctrica', foto: 'img/equipo/diego.jpg', dibujo: 'sensor' },
+  { nombre: 'Oscar Gutiérrez', parte: 'Análisis de negocio, modelo de IA', carrera: 'Ingeniería de Sistemas y Computación', foto: 'img/equipo/oscar.jpg', dibujo: 'ia' },
   { nombre: 'Farid Ardila', parte: 'La plataforma', carrera: 'Ingeniería de Sistemas y Computación', foto: 'img/equipo/farid.jpg', dibujo: 'plataforma' }
 ];
 
