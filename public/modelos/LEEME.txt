@@ -1,0 +1,14 @@
+MODELOS 3D
+
+  sensor.glb    Diapositiva "Prototipo", parte Sensor
+                Solo el sensor. Gira solo y se puede mover con el mouse o el dedo.
+
+Cómo exportarlo:
+  - Formato GLB (glTF binario). En Blender: File > Export > glTF 2.0 > GLB
+  - Menos de 10 MB. Puede ir comprimido con Draco (opción "Compression" en Blender)
+  - Con materiales y texturas incluidos dentro del archivo
+  - Sin cámaras, luces ni piso: la página ya pone la luz y centra el modelo
+  - El tamaño no importa: la cámara se ajusta sola
+
+No subas aquí el archivo original (.blend, .step, .f3d). Tampoco la sala
+completa: esa va como video en public/video/sala.mp4

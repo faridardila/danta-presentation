@@ -3,10 +3,16 @@
    Una pantalla grande muestra lo que existe hoy de cada parte. Avanza sola una
    vez y se queda en la plataforma; también se puede tocar cada parte.
 
-   El video del sensor y la captura de la plataforma van en public/img/prototipo/
-   (ver LEEME.txt de esa carpeta). Mientras falten, se ve una ilustración.
+   AQUÍ VAN:
+     public/video/sensor.mp4                 el sensor real funcionando
+     public/modelos/sensor.glb               el modelo 3D del sensor
+     public/img/prototipo/plataforma.png     captura de la plataforma
+
+   Aparecen solos al ponerlos ahí. Mientras falten, se ve una ilustración. Si
+   están el video y el modelo del sensor, salen dos botones para alternarlos.
    ========================================================================== */
 import { Danta } from '../../js/nucleo.js';
+import { existe, crearVideo, faltan } from '../../js/archivos.js';
 import { respiracion, corazon, trazo } from '../../js/senales.js';
 import './prototipo.css';
 
@@ -22,7 +28,7 @@ const PARTES = [
   {
     id: 'sensor', nombre: 'Sensor', etapa: 2,
     texto: 'Usa radiofrecuencia para medir la respiración y el ritmo cardíaco sin tocar.',
-    archivo: 'img/prototipo/sensor.mp4', rotulo: 'Ilustración', rotuloReal: 'Prototipo en desarrollo'
+    video: 'video/sensor.mp4', modelo: 'modelos/sensor.glb', rotulo: 'Ilustración'
   },
   {
     id: 'ia', nombre: 'Inteligencia artificial', etapa: 1,
@@ -32,7 +38,7 @@ const PARTES = [
   {
     id: 'plataforma', nombre: 'Plataforma', etapa: 3,
     texto: 'Muestra a cada bebé y avisa quién necesita atención.',
-    archivo: 'img/prototipo/plataforma.png', rotulo: 'Ilustración', rotuloReal: 'Datos simulados'
+    imagen: 'img/prototipo/plataforma.png', rotulo: 'Ilustración'
   }
 ];
 
@@ -108,8 +114,9 @@ const ILUSTRACIONES = { sensor: SENSOR, ia: IA, plataforma: PLATAFORMA };
 /* ---------- Piezas de la diapositiva ---------- */
 const vista = p => `
   <div class="vista" data-parte="${p.id}">
-    <div class="ilustracion" aria-hidden="true">${ILUSTRACIONES[p.id]}</div>
+    <div class="medio ilustracion" aria-hidden="true">${ILUSTRACIONES[p.id]}</div>
     <span class="rotulo">${p.rotulo}</span>
+    ${p.video || p.imagen ? faltan([p.video, p.modelo, p.imagen].filter(Boolean)) : ''}
   </div>`;
 
 const avance = etapa => `
@@ -123,41 +130,98 @@ const opcion = p => `
     ${avance(p.etapa)}
   </button>`;
 
-/* ---------- Video o captura real, si ya está en la carpeta ---------- */
-function buscarArchivo(parte) {
-  if (!parte.archivo) return;
-  const caja = document.querySelector(`.vista[data-parte="${parte.id}"]`);
-  const esVideo = parte.archivo.endsWith('.mp4');
-  const medio = document.createElement(esVideo ? 'video' : 'img');
+/* ---------- Video, modelo o captura reales, si ya están en public/ ---------- */
+const caja = id => document.querySelector(`.vista[data-parte="${id}"]`);
 
-  medio.addEventListener(esVideo ? 'loadeddata' : 'load', () => {
-    caja.querySelector('.ilustracion').replaceWith(medio);
-    caja.querySelector('.rotulo').textContent = parte.rotuloReal;
-    if (esVideo && caja.classList.contains('visible')) medio.play().catch(() => {});
-  }, { once: true });
+/** Muestra uno de los medios de la caja y su rótulo */
+function elegirMedio(vista, medio, rotulo) {
+  todos('.medio', vista).forEach(m => m.hidden = m !== medio);
+  vista.querySelector('.rotulo').textContent = rotulo;
+  actualizar();
+}
 
-  if (esVideo) Object.assign(medio, { muted: true, loop: true, playsInline: true, preload: 'auto' });
-  else medio.alt = `Captura: ${parte.nombre}`;
-  medio.src = parte.archivo;
+let visor = null;
+
+async function agregarSensor({ id, video: rutaVideo, modelo: rutaModelo }) {
+  const vista = caja(id);
+  const [hayVideo, hayModelo] = await Promise.all([existe(rutaVideo), existe(rutaModelo)]);
+  const pendientes = [!hayVideo && rutaVideo, !hayModelo && rutaModelo].filter(Boolean);
+  const nota = vista.querySelector('.faltan');
+  if (nota) nota.outerHTML = pendientes.length ? faltan(pendientes) : '';
+
+  let video, lienzo;
+  if (hayVideo) {
+    video = crearVideo(rutaVideo, { repetir: true });
+    video.className = 'medio';
+    vista.prepend(video);
+    elegirMedio(vista, video, 'Prototipo en desarrollo');
+  }
+  if (hayModelo) {
+    lienzo = document.createElement('div');
+    lienzo.className = 'medio visor';
+    lienzo.setAttribute('aria-label', 'Modelo 3D del sensor. Se puede girar');
+    lienzo.addEventListener('pointerdown', () => cancelar());   // al girarlo, deja de pasar solo
+    vista.prepend(lienzo);
+    lienzo.hidden = hayVideo;
+    if (!hayVideo) elegirMedio(vista, lienzo, 'Modelo 3D');
+    try {
+      // Three.js se descarga solo si hay un modelo que mostrar
+      const { crearVisor } = await import('../../js/visor-3d.js');
+      visor = await crearVisor(lienzo, rutaModelo);
+      if (sinMovimiento) visor.quieto();
+      actualizar();
+    } catch (error) {
+      console.error('No se pudo mostrar el modelo del sensor:', error);
+      lienzo.remove();
+      elegirMedio(vista, video ?? vista.querySelector('.ilustracion'), video ? 'Prototipo en desarrollo' : 'Ilustración');
+      return;
+    }
+  }
+  if (hayVideo && hayModelo) {
+    const grupo = document.createElement('div');
+    grupo.className = 'alternar';
+    grupo.innerHTML = '<button aria-pressed="true">Video</button><button aria-pressed="false">Modelo 3D</button>';
+    const [verVideo, verModelo] = grupo.children;
+    verVideo.onclick = () => { cancelar(); Danta.seleccionar([verVideo, verModelo], verVideo); elegirMedio(vista, video, 'Prototipo en desarrollo'); };
+    verModelo.onclick = () => { cancelar(); Danta.seleccionar([verVideo, verModelo], verModelo); elegirMedio(vista, lienzo, 'Modelo 3D'); };
+    vista.append(grupo);
+  }
+}
+
+async function agregarCaptura({ id, imagen: ruta, nombre }) {
+  if (!await existe(ruta)) return;
+  const vista = caja(id), imagen = document.createElement('img');
+  Object.assign(imagen, { src: ruta, alt: `Captura: ${nombre}`, className: 'medio' });
+  vista.prepend(imagen);
+  vista.querySelector('.faltan')?.remove();
+  elegirMedio(vista, imagen, 'Datos simulados');
 }
 
 /* ---------- Cambiar de parte ---------- */
-let elegida = 0;
+let elegida = 0, activa = false;
+
+/** Reproduce solo lo que se está viendo y detiene lo demás */
+function actualizar() {
+  todos('.vista').forEach((v, n) => {
+    const video = v.querySelector('video');
+    if (video) activa && n === elegida && !video.hidden ? video.play().catch(() => {}) : video.pause();
+  });
+  const lienzo = document.querySelector('.visor');
+  if (visor) activa && elegida === 0 && !lienzo.hidden ? visor.iniciar() : visor.detener();
+}
+
 function mostrar(numero) {
   elegida = numero;
-  todos('.vista').forEach((v, n) => {
-    v.classList.toggle('visible', n === numero);
-    const video = v.querySelector('video');
-    if (video) n === numero ? video.play().catch(() => {}) : video.pause();
-  });
+  todos('.vista').forEach((v, n) => v.classList.toggle('visible', n === numero));
   const opciones = todos('.parte-prototipo');
   Danta.seleccionar(opciones, opciones[numero]);
+  actualizar();
 }
 
 /* ---------- Movimiento de las ilustraciones ---------- */
 function dibujar(s) {
   const parte = PARTES[elegida].id;
-  if (parte === 'sensor' && porId('senal-sensor')) {
+  if (parte === 'sensor') {
     porId('senal-sensor').setAttribute('d', trazo(respiracion, s, { ventana: 5, x: 584, ancho: 172, y: 271, alto: 38, puntos: 60 }));
     const pecho = 1 + .012 * respiracion(s);
     porId('torso').setAttribute('transform', `translate(${400 * (1 - pecho)} ${460 * (1 - pecho)}) scale(${pecho})`);
@@ -169,10 +233,10 @@ function dibujar(s) {
   }
 }
 
-let activa = false, turnos = [];
+let turnos = [];
 const cancelar = () => { turnos.forEach(clearTimeout); turnos = []; };
 function animar(ms) {
-  if (!activa) return;
+  if (!activa || sinMovimiento) return;
   dibujar(ms / 1000 + 20);
   requestAnimationFrame(animar);
 }
@@ -191,7 +255,6 @@ export default {
   `,
 
   iniciar() {
-    PARTES.forEach(buscarArchivo);
     todos('.parte-prototipo').forEach((boton, n) => boton.onclick = () => {
       cancelar();
       mostrar(n);
@@ -199,17 +262,19 @@ export default {
     });
     PARTES.forEach((_, n) => { mostrar(n); dibujar(20.4); });
     mostrar(0);
+    agregarSensor(PARTES.find(p => p.id === 'sensor'));
+    agregarCaptura(PARTES.find(p => p.id === 'plataforma'));
   },
   alEntrar() {
+    activa = true;
     mostrar(0);
     if (sinMovimiento) return;
-    activa = true;
     requestAnimationFrame(animar);
     for (let n = 1; n < PARTES.length; n++) turnos.push(setTimeout(mostrar, n * SEGUNDOS_POR_PARTE * 1000, n));
   },
   alSalir() {
     activa = false;
     cancelar();
-    todos('.vista video').forEach(v => v.pause());
+    actualizar();
   }
 };

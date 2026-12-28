@@ -1,14 +1,6 @@
-VIDEO Y CAPTURA DEL PROTOTIPO
+CAPTURA DE LA PLATAFORMA
 
-Pon aquí estos dos archivos, con el nombre exacto:
+  plataforma.png    Diapositiva "Prototipo", parte Plataforma
 
-  sensor.mp4        El sensor captando la respiración de alguien del equipo
-  plataforma.png    Captura de la plataforma con datos simulados
-
-Aparecen solos en la diapositiva "Prototipo" y reemplazan la ilustración.
-
-Recomendaciones:
-  - Horizontales, en proporción 16:9 (por ejemplo 1920 x 1080)
-  - El video, de 5 a 10 segundos, sin sonido y de menos de 8 MB: se repite solo
-  - En el video deben verse a la vez la persona respirando y la señal
-  - En la captura no puede haber nombres ni datos de pacientes reales
+  - Horizontal, 16:9, 1920 x 1080
+  - Con datos simulados. Nunca con nombres ni datos de pacientes reales

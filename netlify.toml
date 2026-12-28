@@ -5,8 +5,13 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Los modelos quedan guardados un día en el navegador, para que no se descarguen en cada visita
+# Los modelos y videos quedan guardados un día en el navegador, para que no se descarguen en cada visita
 [[headers]]
   for = "/modelos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/video/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"

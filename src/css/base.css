@@ -75,6 +75,10 @@ button { padding: 0; border: 0; background: none; cursor: pointer; }
 /* Rótulo para lo que no es un dato real: "Datos simulados", "Diseño conceptual"... */
 .rotulo { display: inline-block; padding: 5px 12px; border: 2px dashed currentColor; border-radius: 6px; font-weight: 700; font-size: 15px; }
 
+/* Nota con el archivo que falta. Solo se ve con npm run dev */
+.faltan { padding: 4px 10px; border-radius: 6px; background: #ffcf5c; color: #06222c; font-size: 14px; line-height: 1.4; }
+.vista .faltan { position: absolute; left: 12px; right: 12px; bottom: 12px; }
+
 /* Quien pide menos movimiento en su equipo ve la página quieta */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -1,28 +1,46 @@
 /* ==========================================================================
    CÓMO FUNCIONA (guion: escena 3, Producto)
-   Espacio reservado para el modelo 3D de la cuna.
+   Animación de la sala de neonatos con todo el sistema trabajando.
 
-   Para montarlo con Three.js:
-   1. Pon el modelo en public/modelos/ y cárgalo con la ruta 'modelos/cuna.glb'
-   2. Agrega el lienzo dentro de #modelo-3d, que ya ocupa todo el espacio libre:
-        contenedor.replaceChildren(renderer.domElement);
-   3. Empieza a dibujar en alEntrar y detente en alSalir, para que el modelo no
-      gaste batería mientras se muestra otra diapositiva
+   AQUÍ VA:  public/video/sala.mp4   (ver public/video/LEEME.txt)
+
+   El video empieza desde el principio cada vez que se entra a la diapositiva,
+   se reproduce una sola vez y queda en el último cuadro.
    ========================================================================== */
+import { Danta } from '../../js/nucleo.js';
+import { existe, crearVideo, faltan } from '../../js/archivos.js';
 import './como-funciona.css';
+
+const { porId, sinMovimiento } = Danta;
+const VIDEO = 'video/sala.mp4';
+
+let video = null, visible = false;
+
+function reproducir() {
+  if (!video) return;
+  video.currentTime = 0;
+  if (sinMovimiento) video.controls = true;
+  else video.play().catch(() => { video.controls = true; });
+}
 
 export default {
   id: 'como-funciona',
   nombre: 'Cómo funciona',
   fondo: 'azul',
-  ajustar: false,      // el modelo llena la pantalla solo
+  ajustar: false,      // el video ocupa todo el espacio libre
 
   html: `
     <h2>Una cuna inteligente conectada a una plataforma</h2>
-    <div id="modelo-3d"><span class="rotulo">Espacio para el modelo 3D</span></div>
+    <div id="sala-animada"><span class="rotulo">Animación en preparación</span>${faltan([VIDEO])}</div>
   `,
 
-  iniciar(seccion) { },     // crear la escena, la cámara y cargar el modelo
-  alEntrar(seccion) { },    // empezar a dibujar
-  alSalir(seccion) { }      // dejar de dibujar
+  async iniciar() {
+    if (!await existe(VIDEO)) return;
+    video = crearVideo(VIDEO, { repetir: false });
+    video.setAttribute('aria-label', 'Animación de la sala de neonatos con Danta funcionando');
+    porId('sala-animada').replaceChildren(video);
+    if (visible) reproducir();
+  },
+  alEntrar() { visible = true; reproducir(); },
+  alSalir() { visible = false; video?.pause(); }
 };
