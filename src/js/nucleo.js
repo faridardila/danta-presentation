@@ -120,12 +120,11 @@ export const Danta = {
       d.seccion.id = d.id;
       d.seccion.className = 'diapositiva';
       d.seccion.setAttribute('aria-label', d.nombre);
-      d.seccion.innerHTML = `<div class="contenido">${d.html}</div>`
-        + (d.fuente ? '<button class="enlace ver-fuente">Fuente</button>' : '');
+      d.seccion.innerHTML = `<div class="contenido">${d.html}${d.fuente ? '<button class="enlace ver-fuente">Fuente</button>' : ''}</div>`;
       marco.append(d.seccion);
       d.seccion.querySelector('.ver-fuente')?.addEventListener('click', () => this.mostrarFuente(d.fuente));
     }
-    this.porId('menu').innerHTML = this.diapositivas.map(d => `<button>${d.nombre}</button>`).join('');
+    this.porId('menu').innerHTML = this.diapositivas.map((d, n) => `<button><span>${n + 1}</span>${d.nombre}</button>`).join('');
     this.porId('marcas').innerHTML = this.diapositivas.map(() => '<i></i>').join('');
 
     this.diapositivas.forEach(d => d.iniciar?.(d.seccion));
@@ -143,7 +142,11 @@ export const Danta = {
   conectarNavegacion(marco) {
     const { porId, todos } = this;
     const menu = porId('menu'), abrir = porId('abrir-menu');
-    const mostrarMenu = abierto => { menu.classList.toggle('abierto', abierto); abrir.setAttribute('aria-expanded', abierto); };
+    const mostrarMenu = abierto => {
+      menu.classList.toggle('abierto', abierto);
+      abrir.setAttribute('aria-expanded', abierto);
+      if (abierto) menu.querySelector('[aria-current]')?.scrollIntoView({ block: 'center' });   // empieza en la sección actual
+    };
 
     porId('anterior').onclick = () => this.ir(this.actual - 1);
     porId('siguiente').onclick = () => this.ir(this.actual + 1);

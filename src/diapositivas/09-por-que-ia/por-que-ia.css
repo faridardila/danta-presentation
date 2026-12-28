@@ -42,5 +42,5 @@
   .fila-senal { padding: 8px 12px 2px; }
   .titulo-senal span { font-size: 15px; }
 }
-/* Deja libre la esquina del botón "Fuente" */
-@media (max-width: 900px) { #por-que-ia .contenido { padding-bottom: 48px; } }
+/* "Fuente" va en la misma línea que "Rango normal" */
+#por-que-ia .ver-fuente { position: relative; margin-top: -34px; }

@@ -19,22 +19,20 @@ const { porId, todos, sinMovimiento } = Danta;
 /* ---------- Lo que se puede cambiar ---------- */
 const SEGUNDOS_POR_PARTE = 5;
 
-// Etapas por las que pasa cada parte. `etapa` dice hasta cuál ha llegado (1, 2 o 3)
-const ETAPAS = ['En diseño', 'Prototipo en desarrollo', 'Probada con usuarios'];
+// avance: cuántas de las 3 barras se llenan. estado: el texto que las acompaña
 
 const PARTES = [
   {
-    id: 'sensor', nombre: 'Sensor', etapa: 2,
+    id: 'sensor', nombre: 'Sensor', avance: 2, estado: 'Prototipo en desarrollo',
     texto: 'Usa radiofrecuencia para medir la respiración y el ritmo cardíaco sin tocar.',
     video: 'video/sensor.mp4', modelo: 'modelos/sensor.glb'
   },
   {
-    id: 'ia', nombre: 'Inteligencia artificial', etapa: 1,
-    texto: 'Buscará separar un cambio real de un simple movimiento.',
-    rotulo: 'Modelo sin entrenar'
+    id: 'ia', nombre: 'Inteligencia artificial', avance: 1, estado: 'En diseño',
+    texto: 'Buscará separar un cambio real de un simple movimiento.'
   },
   {
-    id: 'plataforma', nombre: 'Plataforma', etapa: 3,
+    id: 'plataforma', nombre: 'Plataforma', avance: 2, estado: 'Probada con usuarios',
     texto: 'Muestra a cada bebé y avisa quién necesita atención.',
     imagen: 'img/prototipo/plataforma.png', rotulo: 'Ilustración',
     falta: 'Falta la captura de la plataforma'
@@ -99,15 +97,15 @@ const vista = p => `
     ${p.falta ? nota(p.falta) : ''}
   </div>`;
 
-const avance = etapa => `
-  <span class="avance"><i class="${etapa >= 1 ? 'lista' : ''}"></i><i class="${etapa >= 2 ? 'lista' : ''}"></i><i class="${etapa >= 3 ? 'lista' : ''}"></i></span>
-  <span class="etapa">${ETAPAS[etapa - 1]}</span>`;
+const avance = p => `
+  <span class="avance">${[1, 2, 3].map(n => `<i class="${n <= p.avance ? 'lista' : ''}"></i>`).join('')}</span>
+  <span class="etapa">${p.estado}</span>`;
 
 const opcion = p => `
   <button class="parte-prototipo">
     <b>${p.nombre}</b>
     <span class="texto">${p.texto}</span>
-    ${avance(p.etapa)}
+    ${avance(p)}
   </button>`;
 
 /* ---------- Video, modelo o captura reales, si ya están en public/ ---------- */

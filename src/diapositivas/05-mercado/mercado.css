@@ -13,6 +13,8 @@
 
 #mercado .fila { margin-top: clamp(18px, 4vh, 36px); }
 
+#mercado .ver-fuente { margin-top: -44px; }          /* en la misma línea que "Ver como tabla" */
+
 #mercado table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 #mercado th, #mercado td { padding: 10px 6px; border-bottom: 1px solid var(--linea); text-align: right; }
 #mercado th:first-child, #mercado td:first-child { text-align: left; }

@@ -59,12 +59,13 @@ main { flex: 1; min-height: 0; }
 .contenido { width: 100%; max-width: 1240px; margin: auto; padding: clamp(24px, 4vh, 52px) max(5vw, 16px); }
 
 /* Desvanecido: se apaga lo anterior y aparece lo nuevo, primero el título */
-.contenido > *, .ver-fuente { opacity: 0; transition: opacity .3s ease; }
-.activa .contenido > *, .activa .ver-fuente { opacity: 1; transition: opacity .5s ease .3s; }
-.activa .contenido > * + *, .activa .ver-fuente { transition-delay: .45s; }
+.contenido > * { opacity: 0; transition: opacity .3s ease; }
+.activa .contenido > * { opacity: 1; transition: opacity .5s ease .3s; }
+.activa .contenido > * + * { transition-delay: .45s; }
 
-/* Botón "Fuente" en la esquina. Se crea solo si la diapositiva tiene `fuente` */
-.ver-fuente { position: absolute; right: 24px; bottom: 6px; padding: 0 6px; }
+/* Botón "Fuente", debajo del contenido y alineado con su borde derecho.
+   Se crea solo si la diapositiva tiene `fuente` */
+.ver-fuente { display: block; width: fit-content; margin: 8px 0 0 auto; }
 
 /* ---------- Pie: selector de sección, flechas para pasar ---------- */
 footer { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 6px max(5vw, 16px); }
@@ -83,13 +84,15 @@ footer { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr
 #abrir-menu[aria-expanded="true"] svg { transform: rotate(180deg); }
 #menu {
   position: absolute; left: -14px; bottom: calc(100% + 6px);
-  display: grid; width: 210px; padding: 8px; border-radius: 12px;
+  display: grid; width: 230px; max-height: 280px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding: 8px; border-radius: 12px;
   background: light-dark(#fff, #0d3340); color: var(--texto); box-shadow: 0 10px 34px #021c2666;
   opacity: 0; visibility: hidden; transform: translateY(6px);
   transition: opacity .2s, transform .2s, visibility 0s .2s;
 }
 #menu.abierto { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-#menu button { min-height: 44px; padding: 0 14px; border-radius: 8px; text-align: left; }
+#menu button { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; text-align: left; }
+#menu span { width: 2em; font-variant-numeric: tabular-nums; opacity: .65; }
 #menu button:hover { background: var(--resalte); }
 #menu button[aria-current] { background: var(--danta); color: #fff; font-weight: 700; }
 

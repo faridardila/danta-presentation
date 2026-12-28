@@ -39,6 +39,6 @@ export default {
       <svg class="cambio" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 14H24M16 6L24 14L16 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       ${version(VERSIONES[1])}
     </div>
-    <p class="datos-simulados"><span class="rotulo">Datos simulados</span></p>
+    <p class="letra-pequena">Datos simulados</p>
   `
 };

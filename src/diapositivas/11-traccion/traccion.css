@@ -6,7 +6,7 @@
 .version:first-child figcaption, .version:first-child p { color: var(--texto-suave); }
 .version:last-child img { box-shadow: 0 0 0 3px var(--serie-1), 0 10px 28px #06303f24; }
 .cambio { align-self: center; width: 100%; margin-top: -40px; color: var(--serie-1); }
-.datos-simulados { margin-top: 16px; }
+.letra-pequena { margin-top: 14px; font-size: 13px; text-align: right; color: light-dark(#6b7f87, #93a8b0); }
 
 @media (max-width: 640px) {
   .versiones { grid-template-columns: 1fr; gap: 12px; }
@@ -15,5 +15,4 @@
   .version img { max-height: 180px; margin-top: 6px; }
   .version figcaption { font-size: 20px; }
   .version p { margin-top: 8px; font-size: 16px; }
-  .datos-simulados { margin-top: 10px; }
 }

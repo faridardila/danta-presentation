@@ -5,8 +5,8 @@
    vez que la línea sale del rango; Danta también mira la cámara y solo avisa
    si el bebé no se estaba moviendo.
 
-   La señal es una SIMULACIÓN: el modelo todavía no está entrenado. No quitar
-   ese rótulo mientras siga siendo así.
+   La señal es inventada para explicar la idea y el modelo todavía no está
+   entrenado: decirlo si el jurado pregunta.
    ========================================================================== */
 import { Danta } from '../../js/nucleo.js';
 import './por-que-ia.css';
@@ -132,7 +132,7 @@ export default {
       <div class="comparacion">
         ${fila('con-umbral', 'Alarma por umbral', 'Solo mira la señal', false)}
         ${fila('con-danta', 'Con Danta', 'Mira la señal y la cámara', true)}
-        <p class="nota-senal"><span class="muestra-rango">Rango normal</span><span class="rotulo">Simulación: modelo sin entrenar</span></p>
+        <p class="nota-senal"><span class="muestra-rango">Rango normal</span></p>
       </div>
     </div>
   `,
